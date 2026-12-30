@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing: Ferro</title>
+<meta name="description" content="Ferro pricing per finished run, with failed runs free. Fictional demo pricing.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem("ferro-skin");if(["glass","trust","neon","swiss"].indexOf(t)>=0)document.documentElement.setAttribute("data-theme",t);}catch(e){}
+document.documentElement.classList.add("js");})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="neon-marquee" aria-hidden="true"><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span></div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="island wordmark" href="index.html" aria-label="Ferro home"><span class="mark" aria-hidden="true"></span>Ferro</a>
+    <div class="spacer"></div>
+    <nav class="island main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a></li>
+        <li><a href="index.html#demo"><span class="roll"><span>Demo</span><span aria-hidden="true">Demo</span></span></a></li>
+        <li><a href="pricing.html" aria-current="page"><span class="roll"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a></li>
+        <li><a href="security.html"><span class="roll"><span>Security</span><span aria-hidden="true">Security</span></span></a></li>
+        <li><a href="waitlist.html"><span class="roll"><span>Waitlist</span><span aria-hidden="true">Waitlist</span></span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="island skin-picker">
+        <label for="skin-select">Skin</label>
+        <select id="skin-select" aria-label="Choose a visual skin">
+          <option value="glass">Hypermodern glass</option>
+          <option value="trust">Corporate trust</option>
+          <option value="neon">Tacky neon</option>
+          <option value="swiss">Minimal Swiss</option>
+        </select>
+      </div>
+      <a class="btn btn-primary header-cta" href="waitlist.html" style="min-height:44px;padding:10px 20px">Join waitlist</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Priced per finished run. <span class="dim">Failed runs are free.</span></h1>
+      <p class="lede">A run is one task from plan to record: an invoice check, a triage pass, a report. Reading and drafting are part of the run. If Ferro stops because a tool is down, that run costs nothing.</p>
+    </div>
+  </div>
+  <section style="padding-top:24px" aria-labelledby="plans-h">
+    <div class="wrap">
+      <h2 id="plans-h" style="position:absolute;left:-9999px">Plans</h2>
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-billing="annual" aria-pressed="false">Annual, two months free</button>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter</h3>
+          <p class="for">For a small team testing one job, like the weekly invoice check.</p>
+          <p class="price"><span data-monthly="$0" data-annual="$0">$0</span><span class="per"> / month</span></p>
+          <p class="price-note" data-note-monthly="Waitlist batch one. Card not required." data-note-annual="Waitlist batch one. Card not required.">Waitlist batch one. Card not required.</p>
+          <ul>
+            <li><strong>100 runs</strong> a month</li>
+            <li><strong>1</strong> connected tool</li>
+            <li>Approval gates included</li>
+            <li>Run logs kept 30 days</li>
+            <li>Community support</li>
+          </ul>
+          <a class="btn btn-quiet" href="waitlist.html">Join the waitlist</a>
+        </article>
+        <article class="plan featured">
+          <h3>Team</h3>
+          <p class="for">For operations teams running checks, triage, and reports every week.</p>
+          <p class="price"><span data-monthly="$49" data-annual="$41">$49</span><span class="per"> / month</span></p>
+          <p class="price-note" data-note-monthly="Plus $0.40 per run past 1,000. Cancel any time." data-note-annual="Billed $490 a year. Plus $0.40 per run past 1,000.">Plus $0.40 per run past 1,000. Cancel any time.</p>
+          <ul>
+            <li><strong>1,000 runs</strong> a month included</li>
+            <li><strong>5</strong> connected tools</li>
+            <li>Scheduled runs and chat approvals</li>
+            <li>Run logs kept 12 months</li>
+            <li>Email support, next business day</li>
+          </ul>
+          <a class="btn btn-primary" href="waitlist.html">Request Team access</a>
+        </article>
+        <article class="plan">
+          <h3>Scale</h3>
+          <p class="for">For larger operations with audit needs and custom approval rules.</p>
+          <p class="price"><span data-monthly="$199" data-annual="$166">$199</span><span class="per"> / month</span></p>
+          <p class="price-note" data-note-monthly="Plus $0.25 per run past 5,000. Cancel any time." data-note-annual="Billed $1,990 a year. Plus $0.25 per run past 5,000.">Plus $0.25 per run past 5,000. Cancel any time.</p>
+          <ul>
+            <li><strong>5,000 runs</strong> a month included</li>
+            <li><strong>Unlimited</strong> connected tools</li>
+            <li>Custom policies and SSO</li>
+            <li>Run logs kept 7 years</li>
+            <li>Named support contact</li>
+          </ul>
+          <a class="btn btn-quiet" href="waitlist.html">Request Scale access</a>
+        </article>
+      </div>
+
+      <div class="compare">
+        <table>
+          <caption>What counts, in plain terms</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Starter</th><th scope="col">Team</th><th scope="col">Scale</th></tr></thead>
+          <tbody>
+            <tr><td>What is a run?</td><td colspan="3">One task from plan to record, however many tool calls it takes. A weekly invoice check is one run, not fourteen.</td></tr>
+            <tr><td>Failed runs</td><td colspan="3">Free on every plan. If a connected tool is down and Ferro stops, you are not billed.</td></tr>
+            <tr><td>Approval gates</td><td>Included</td><td>Included</td><td>Included, custom rules</td></tr>
+            <tr><td>Data export</td><td>Run logs, CSV</td><td>Run logs, CSV and JSON</td><td>Full export, scheduled</td></tr>
+            <tr><td>Cancellation</td><td colspan="3">Any time. Tools disconnect immediately and logs stay exportable for 30 days.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:28px;max-width:62ch">Prices are invented for this fictional product. The shape of the pricing is the point: charge for finished work, publish the overage rate beside the price, and make failure free.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p style="font-weight:600;font-size:1.125rem">Ferro</p>
+        <p class="muted" style="margin-top:10px;max-width:34ch;font-size:.9375rem">A fictional agent for operations work, built for a design lab. Four skins, one liquid-metal mark.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trust</h3>
+        <ul>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="security.html#controls">Controls</a></li>
+          <li><a href="security.html#status">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Skins</h3>
+        <ul>
+          <li>Hypermodern glass</li>
+          <li>Corporate trust</li>
+          <li>Tacky neon</li>
+          <li>Minimal Swiss</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Ferro, a fictional company. Demo data throughout.</span>
+      <span class="mono">approval before action</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

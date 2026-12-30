@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waitlist: Ferro</title>
+<meta name="description" content="Join the Ferro waitlist. Front-end demo form with validation and a success state.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem("ferro-skin");if(["glass","trust","neon","swiss"].indexOf(t)>=0)document.documentElement.setAttribute("data-theme",t);}catch(e){}
+document.documentElement.classList.add("js");})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="neon-marquee" aria-hidden="true"><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span></div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="island wordmark" href="index.html" aria-label="Ferro home"><span class="mark" aria-hidden="true"></span>Ferro</a>
+    <div class="spacer"></div>
+    <nav class="island main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a></li>
+        <li><a href="index.html#demo"><span class="roll"><span>Demo</span><span aria-hidden="true">Demo</span></span></a></li>
+        <li><a href="pricing.html"><span class="roll"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a></li>
+        <li><a href="security.html"><span class="roll"><span>Security</span><span aria-hidden="true">Security</span></span></a></li>
+        <li><a href="waitlist.html" aria-current="page"><span class="roll"><span>Waitlist</span><span aria-hidden="true">Waitlist</span></span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="island skin-picker">
+        <label for="skin-select">Skin</label>
+        <select id="skin-select" aria-label="Choose a visual skin">
+          <option value="glass">Hypermodern glass</option>
+          <option value="trust">Corporate trust</option>
+          <option value="neon">Tacky neon</option>
+          <option value="swiss">Minimal Swiss</option>
+        </select>
+      </div>
+      <a class="btn btn-primary header-cta" href="waitlist.html" style="min-height:44px;padding:10px 20px">Join waitlist</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Join the waitlist. <span class="dim">Batch one is small on purpose.</span></h1>
+      <p class="lede">Ferro onboards one workflow at a time, reviewed with your team before it runs alone. That limits batch one to a handful of operations teams, starting with invoice checks.</p>
+    </div>
+  </div>
+  <section style="padding-top:32px" aria-labelledby="wl-h">
+    <div class="wrap wait-grid">
+      <div>
+        <h2 id="wl-h" style="font-size:1.6rem;letter-spacing:-.025em;margin-bottom:20px">What happens after you apply</h2>
+        <ul class="check-list">
+          <li><span class="tick" aria-hidden="true">1</span><span><strong>We read the job you picked.</strong> If Ferro is a bad fit, we say so instead of queueing you anyway.</span></li>
+          <li><span class="tick" aria-hidden="true">2</span><span><strong>A short call maps the workflow.</strong> Tools, approval boundary, and what a finished run looks like.</span></li>
+          <li><span class="tick" aria-hidden="true">3</span><span><strong>First runs are supervised.</strong> You approve every action until the pattern is boring, then gates stay on for anything that leaves the building.</span></li>
+        </ul>
+        <p class="muted" style="margin-top:24px;max-width:52ch">This is a fictional product and a front-end demo. The form validates in your browser, shows a success state, and sends nothing anywhere.</p>
+      </div>
+      <div class="form-card">
+        <form id="waitlist-form" novalidate>
+          <div class="field">
+            <label for="wl-name">Your name</label>
+            <input id="wl-name" name="name" type="text" autocomplete="name" aria-describedby="wl-name-err">
+            <p class="field-error" id="wl-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="wl-email">Work email</label>
+            <input id="wl-email" name="email" type="email" autocomplete="email" aria-describedby="wl-email-err">
+            <p class="field-error" id="wl-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="wl-company">Company or team</label>
+            <input id="wl-company" name="company" type="text" autocomplete="organization" aria-describedby="wl-company-err">
+            <p class="field-error" id="wl-company-err"></p>
+          </div>
+          <div class="field">
+            <label for="wl-size">Team size</label>
+            <select id="wl-size" name="size" aria-describedby="wl-size-err">
+              <option value="">Choose a size</option>
+              <option value="1-10">1 to 10 people</option>
+              <option value="11-50">11 to 50 people</option>
+              <option value="51-200">51 to 200 people</option>
+              <option value="200+">More than 200 people</option>
+            </select>
+            <p class="field-error" id="wl-size-err"></p>
+          </div>
+          <div class="field">
+            <label id="wl-job-label">First job you would hand over</label>
+            <div class="radio-row" role="radiogroup" aria-labelledby="wl-job-label">
+              <label><input type="radio" name="job" value="invoices" checked> Invoice checks</label>
+              <label><input type="radio" name="job" value="triage"> Inbox triage</label>
+              <label><input type="radio" name="job" value="reports"> Ops reporting</label>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Request an invite</button>
+          <p class="hint" style="margin-top:14px;font-size:.8125rem;color:var(--faint)">Demo form. Your details stay in this browser and are never sent anywhere.</p>
+        </form>
+        <div class="form-success" id="waitlist-success" role="status">
+          <p class="big">You are on the list, <span id="success-name">friend</span>.</p>
+          <p style="margin-top:16px;color:var(--muted)">Queue position <span class="queue-no" id="success-queue">#1,000</span>. In the real product, an invite would go to <span id="success-email" class="mono">your email</span> when your batch opens. Here, nothing was sent.</p>
+          <button class="btn btn-quiet" id="waitlist-again" type="button" style="margin-top:24px">Add another person</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p style="font-weight:600;font-size:1.125rem">Ferro</p>
+        <p class="muted" style="margin-top:10px;max-width:34ch;font-size:.9375rem">A fictional agent for operations work, built for a design lab. Four skins, one liquid-metal mark.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="waitlist.html">Waitlist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trust</h3>
+        <ul>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="security.html#controls">Controls</a></li>
+          <li><a href="security.html#status">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Skins</h3>
+        <ul>
+          <li>Hypermodern glass</li>
+          <li>Corporate trust</li>
+          <li>Tacky neon</li>
+          <li>Minimal Swiss</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Ferro, a fictional company. Demo data throughout.</span>
+      <span class="mono">approval before action</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
