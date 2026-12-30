@@ -1,52 +1,67 @@
-# Ferro: AI agent startup (design lab)
+# Ferro: AI agent startup (design lab v2)
 
-A fictional AI agent startup site, built for an overnight design-lab project. Ferro does operations work (invoice checks, inbox triage, ops reporting) and asks before it acts. The product, prices, companies, and demo data are invented. Nothing here connects to a real service.
+A fictional AI agent startup site. Ferro does operations work (invoice checks, inbox triage, ops reporting) and asks before it acts. The product, prices, companies, and demo data are invented. Nothing here connects to a real service.
+
+V2 commits to one style — **Cast Iron** — where v1 carried four switchable looks. The page is a single run of the agent, poured in metal: you push, heat and scroll a pool of liquid iron as it gathers into the shape of the job, stops dead at the approval gate, and cools into a stamped record. Then you operate the gate yourself in the demo ledger. "Approval before action" is the product, so the page enacts it instead of describing it.
 
 ## Pages
 
-- `index.html`: landing page with the liquid-metal hero, streaming demo console, run sequence, capability tabs, approval boundary table, integration index, pricing, FAQ, and waitlist form.
-- `pricing.html`: plans with a monthly/annual toggle and a plain-terms comparison table.
-- `security.html`: security model, data-flow diagram (authored SVG), controls list, subprocessor and reporting notes.
+- `index.html`: the pour (pinned 320svh stage, four beats), the run ledger demo, and a spec sheet — approval boundary table, per-run pricing table, integrations in prose, waitlist form.
+- `pricing.html`: spec-sheet pricing with a monthly/annual toggle and plain terms.
+- `security.html`: the security model stated as a document, same ground, no WebGL.
 - `waitlist.html`: dedicated waitlist page with the same validated form.
 
-## Variants (skins)
+Subpages are documents from the same foundry: same header, square edges, sentence headings, a static ingot mark, no pinned act.
 
-A skin switcher in the header remaps semantic colour, radius, type, and surface tokens live, persists the choice in `localStorage`, and applies it before paint. All four skins share one layout.
+## The one style: Cast Iron
 
-1. **Hypermodern glass** (default): dark stage, floating glass header islands, mint accent, pill controls.
-2. **Corporate trust**: light navy and white, squared 8px controls, no blur. Boring on purpose.
-3. **Tacky neon**: properly tacky. Cyan and magenta glow, scanlines, chrome headline shadow, marquee, uppercase display type. Contrast floors still hold.
-4. **Minimal Swiss**: paper, ink, one red, zero radius, Archivo display, ruled section heads.
+Warm near-black ground (`#100f0e`), bone ink (`#ece7df`), hairlines, square machined corners on every DOM element so the metal is the only soft thing on the page. No blur, no glass, no glow halos, no DOM gradients. Heat orange (`#ff5a1f`) is quarantined to four jobs: hot metal, the waiting gate, the focus ring, and the one primary action per view. Archivo variable (width axis for beat sentences and the wordmark) plus IBM Plex Mono only where it is earned — tool names, the typed command, the evidence line, tabular figures.
 
-## Signature technique
+There is no hero block. Viewport one is the pool, one sentence naming the job and the approval boundary in the same breath, one line of instruction as copy, and the evidence line in mono: `INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held`. A plain Waitlist link sits in the nav throughout the pour.
 
-The hero object is a raw WebGL fragment shader (no Three.js) in the spirit of the adamperlis liquid-metal reference. Analytic signed distance functions for a disc, a rounded square, the letter F (three smooth-minned boxes), a ring, and a play triangle melt into each other on a timed cycle using smooth-min blending. Chrome shading comes from the SDF gradient: environment stripes, specular highlight, and a tinted rim. Pointer position warps the form slightly.
+## Signature technique: raw WebGL liquid iron
 
-Performance and fallback rules:
+`js/metal.js` is one hand-written WebGL1 fragment shader, no Three.js, no libraries. Analytic SDFs morph with scroll progress through four beats that mean something:
 
-- DPR capped at 1.5, single fullscreen quad, `powerPreference: "low-power"`.
-- Pauses when offscreen (IntersectionObserver) or when the tab is hidden.
-- `prefers-reduced-motion`: one static frame, settled on the letter F, no loop.
-- No WebGL or context loss: a CSS gradient blob with the letter F takes its place.
-- Palette uniforms follow the active skin.
+1. **Pool** — flattened puddle, waiting for work.
+2. **Sheet** — thin ledger sheet with grooves shaded in: the invoice it reads.
+3. **Gate** — ring with a gap; a satellite droplet is held in the centre, heat-rimmed, straining. It does not pass.
+4. **Ingot** — trapezoid bar cooling to dull iron, letter F debossed as a stamp.
 
-Around the object: conversational type at reading size, a two-line headline with the second line muted, and a typed terminal line naming the run command (static under reduced motion).
+Material rules are deliberate: dull, heavy, warm-grey cast iron with broad soft light and a pitted surface. No chrome environment stripes, no iridescence, no glow — liquid chrome is the category template this site exists to refuse. Heat orange appears only as an emissive rim when the metal is hot or held at the gate.
 
-## Demo console
+Interaction, all arriving a beat late like mass:
 
-Scripted multi-turn chat with real state machinery: idle, thinking, tool-running, answering, error, and waiting-for-approval. Four scenarios (invoice check with an approval gate, inbox triage, Monday report, a failing sync with retry), token-by-token streaming with punctuation pauses, tool-call cards with mono arguments and results, a stop control, and a composer that routes free text to scenarios by keyword. Reduced motion makes streaming instant. Screen readers get the finished answer via a polite live region, not the token stream.
+- Pointer: the satellite droplet follows on a spring, stretches along its velocity, merges into the body via smooth-min surface tension and snaps free when pulled away. The surface bulges toward the pointer and the light drags with it. First ~2s the droplet orbits once to demonstrate itself; any input cancels.
+- Press and hold (or hold Space with the stage focused) heats: rim goes emissive, metal softens and spreads. Release cools over ~2s. Arrow keys move the droplet target.
+- Click/tap pokes: ripple ring, droplet kicked away.
+- Scroll scrubs the pour (hand-rolled, catch-up lerp — no GSAP/Lenis, one pinned act does not need them); scroll velocity sloshes the form. The gate beat holds for a full screen of scroll; scrolling harder only increases the strain.
+- Touch: drag moves the droplet (`touch-action: pan-y`, vertical scroll never trapped), tap pokes, no hold-heat — scroll velocity feeds a little heat at the gate instead.
 
-## Motion
+Contract: `js/stage.js` drives the metal only through `FerroMetal.mount(stage, canvas, {onReady, onFallback})`, `setProgress`, `setVelocity`, `setGate`. The static SVG ingot still retires on the `metal-ready` signal after the first frame, not a timer.
 
-Two easings do most work (house curve for reveals and theme change, UI curve for controls), transform and opacity only, reveals on about a third of sections, rolling-clone nav labels on hover-capable pointers. Content is visible without JavaScript; hidden reveal states exist only under an `html.js` class set before paint.
+Performance: DPR cap 1.5 desktop / 1.25 mobile with adaptive render-scale step-down, 3 shader scene evaluations per pixel (v1 used 5), early discard, pause offscreen and on `visibilitychange`, ~30fps breathing when settled, full stop at a settled ingot. No images anywhere; the shader is the imagery.
 
-## Techniques borrowed
+## The run ledger
 
-From the design-lab playbook and its reference analyses, re-skinned: adamperlis liquid-metal SDF morph, conversational anti-hero, floating glass pills, and typed intro; degirum restraint (one accent quarantined to action and focus); discovermarket theme-token section alternation; surya label:value index rows; azure wizard-style form errors inline at the source; rolling-clone link labels from the Vide Infra sites. No reference copy, imagery, logos, or brand palettes were used.
+`js/demo.js` is v1's streaming demo state machine rebuilt as a ledger: four scripted runs (invoice check, inbox triage, Monday report, a sync that fails), scenario choice as plain text rows, the typed command `ferro run invoice-check --approve-before-send` opening the ledger, tool-call cards with mono args and results, word-by-word streaming with punctuation pauses, and a state line in plain mono text (Thinking / Running invoices.list / Waiting for you).
+
+The invoice run stops at a heat-edged approval block and genuinely waits; the branch is the visitor's click. The failure run times out, stops cleanly with nothing half-synced, and offers retry. Stop cancels mid-run, including a waiting gate. The ledger follows its own foot while it writes, and stops chasing if you scroll away. Screen readers get finished answers via a polite live region, not the token stream. The composer routes free text to scenarios by keyword.
+
+## Fallbacks are acceptance criteria
+
+- `prefers-reduced-motion`: no pin, no scrub, no orbit, no heat. The four beats stack as text with the static ingot still; streaming is instant. Content identical, motion removed.
+- No WebGL / context lost / shader failure: static SVG ingot still, beats and demo unaffected.
+- No JS: all copy, tables and form readable; the demo shows its opening exchange as static ledger rows (cleared and re-entered live on init, never duplicated); the command line is present as text.
+- Mobile 390px is a composition: 260svh runway, beat sentence below the stage, tables scroll inside their own region with captions visible, targets ≥44px, no horizontal overflow.
+
+## Kept from v1, on purpose
+
+The fictional world and its specifics (INV-2291, the $228 gap, PO-881, Corvid Packaging, Halloway Print, North Pier), the approval boundary table, per-run pricing with failed runs free, the failure scenario shown on purpose, demo data labelled as demo data, and the accessibility plumbing. Deleted: the look-picker and all four looks, the two-column hero with its small explanatory notes, glass header islands, pill controls, capability tabs, pricing cards, chat bubbles, chips, and the morphing logo shapes that meant nothing.
 
 ## Dependencies
 
-Google Fonts only (Instrument Sans, Archivo, Space Grotesk, IBM Plex Mono), per the playbook CDN allowlist. No JavaScript libraries. The site stays readable if fonts fail.
+Google Fonts only (Archivo variable, IBM Plex Mono), both OFL. No JavaScript libraries. The site stays readable if fonts fail.
 
 ## Run it
 
@@ -61,7 +76,9 @@ Relative paths throughout, so it works from `file://` and from a GitHub Pages pr
 
 ## Files
 
-- `css/style.css`: tokens for all four skins plus components. Components consume semantic roles only.
-- `js/main.js`: theme switcher, shader, chat demo engine, tabs, accordion, pricing toggle, waitlist validation.
+- `css/style.css`: the Cast Iron system — tokens, pour stage, ledger, spec sheet, forms.
+- `js/metal.js`: raw WebGL liquid-iron shader and pointer/heat/gate physics (contract API in its header).
+- `js/demo.js`: run-ledger state machine — scenarios, streaming, approval branch, failure/retry, Stop.
+- `js/stage.js`: document glue — menu, waitlist form, billing toggle, typed command, scroll choreography.
 - `assets/favicon.svg`: authored mark.
 - `DESIGN.md`: tokens, accent job, do's and don'ts, known gaps.

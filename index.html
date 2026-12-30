@@ -1,426 +1,224 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="glass">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferro: an agent for operations work</title>
+<title>Ferro — it asks before it acts</title>
 <meta name="description" content="Ferro is a fictional AI agent that checks invoices, triages tickets, and builds reports, asking before anything leaves the building. Design-lab demo site.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>
-(function(){try{var t=localStorage.getItem("ferro-skin");if(["glass","trust","neon","swiss"].indexOf(t)>=0)document.documentElement.setAttribute("data-theme",t);}catch(e){}
-document.documentElement.classList.add("js");})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="neon-marquee" aria-hidden="true"><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span></div>
 
 <header class="site-header">
-  <div class="header-row">
-    <a class="island wordmark" href="index.html" aria-label="Ferro home"><span class="mark" aria-hidden="true"></span>Ferro</a>
-    <div class="spacer"></div>
-    <nav class="island main-nav" id="main-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a></li>
-        <li><a href="#demo"><span class="roll"><span>Demo</span><span aria-hidden="true">Demo</span></span></a></li>
-        <li><a href="pricing.html"><span class="roll"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a></li>
-        <li><a href="security.html"><span class="roll"><span>Security</span><span aria-hidden="true">Security</span></span></a></li>
-        <li><a href="waitlist.html"><span class="roll"><span>Waitlist</span><span aria-hidden="true">Waitlist</span></span></a></li>
-      </ul>
-    </nav>
-    <div class="header-actions">
-      <div class="island skin-picker">
-        <label for="skin-select">Skin</label>
-        <select id="skin-select" aria-label="Choose a visual skin">
-          <option value="glass">Hypermodern glass</option>
-          <option value="trust">Corporate trust</option>
-          <option value="neon">Tacky neon</option>
-          <option value="swiss">Minimal Swiss</option>
-        </select>
-      </div>
-      <a class="btn btn-primary header-cta" href="waitlist.html" style="min-height:44px;padding:10px 20px">Join waitlist</a>
-      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
-    </div>
-  </div>
+  <a class="wordmark" href="index.html" aria-label="Ferro home">FERRO</a>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul>
+      <li><a href="#demo">Run</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="security.html">Security</a></li>
+    </ul>
+  </nav>
+  <a class="nav-waitlist" href="waitlist.html">Waitlist</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
 </header>
 
 <main id="main">
-  <!-- hero: conversational type, liquid-metal object -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="hello"><span class="dot" aria-hidden="true"></span>Hi, I am Ferro. I do operations work.</p>
-        <h1>Give me the checks nobody has time for. <span class="dim">I will ask before I act.</span></h1>
-        <p class="hero-sub">Ferro matches invoices to purchase orders, triages the support inbox, and builds the Monday report. Every run shows its tool calls, and anything that leaves the building waits for your approval first.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Watch a run</a>
-          <a class="btn btn-quiet" href="waitlist.html">Join the waitlist</a>
-        </div>
-        <div class="terminal mono" aria-label="Example command">
-          <span class="prompt">$</span> <span id="typed-cmd" data-cmd="ferro run invoice-check --approve-before-send"></span><span class="caret" aria-hidden="true"></span>
-        </div>
-        <p class="terminal-note">One command starts a run. The flag is the point: approval before send, every time.</p>
+  <!-- Act 1: one run, poured. Pool, sheet, gate, ingot. -->
+  <div class="pour" id="pour" data-beat="1">
+    <div class="pour-pin">
+      <div class="stage" id="stage" tabindex="0"
+           aria-label="A pool of liquid iron. Push it with your pointer, hold to heat it, scroll to pour it through one run of the agent.">
+        <canvas id="metal" aria-hidden="true"></canvas>
+        <svg class="fallback" viewBox="0 0 460 300" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6f675d"/><stop offset=".38" stop-color="#57504a"/>
+              <stop offset=".72" stop-color="#332f2b"/><stop offset="1" stop-color="#1c1a18"/>
+            </linearGradient>
+          </defs>
+          <path d="M70 78 L390 78 L424 232 L36 232 Z" fill="url(#iron)"/>
+          <path d="M70 78 L390 78 L398 112 L62 112 Z" fill="#a79d8f" opacity=".32"/>
+          <path d="M36 232 L424 232 L424 240 L36 240 Z" fill="#ff5a1f" opacity=".8"/>
+          <path d="M196 118 h72 v20 h-46 v18 h34 v20 h-34 v34 h-26 Z" fill="#141210" opacity=".82"/>
+        </svg>
       </div>
-      <div class="stage" id="stage">
-        <canvas id="metal" aria-label="A liquid-metal shape slowly melting between a disc, a square, the letter F, a ring, and a play mark" role="img"></canvas>
-        <div class="fallback" aria-hidden="true">F</div>
-        <p class="stage-caption">The mark, mid-melt: currently <span class="shape-name" id="shape-name">a disc</span>. Move your pointer over it.</p>
+      <div class="beats">
+        <section class="beat" data-beat="1" data-active="true" aria-label="The job">
+          <h1 class="beat-text">Ferro does the checks nobody has time for — and asks before anything leaves the building.</h1>
+          <p class="beat-instruction">Push the iron around. Hold to heat it. Scroll to pour one run.</p>
+          <p class="evidence"><span class="held">INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held</span></p>
+        </section>
+        <section class="beat" data-beat="2" aria-label="Reading">
+          <p class="beat-text">It reads invoices, tickets and stock. It writes nothing yet.</p>
+          <p class="evidence"><span>14 invoices checked</span><span>13 matched</span><span>1 held, unpaid</span></p>
+        </section>
+        <section class="beat" data-beat="3" aria-label="The gate">
+          <p class="beat-text">Anything leaving the building waits for a person.</p>
+          <p class="evidence"><span class="held">draft query to Corvid Packaging · unsent · waiting for you</span></p>
+        </section>
+        <section class="beat" data-beat="4" aria-label="The record">
+          <p class="beat-text">Then it cools into a record you can check.</p>
+          <p class="evidence"><span>plan · tool calls · who approved · what changed</span><a href="#demo">Run one yourself</a></p>
+        </section>
       </div>
     </div>
   </div>
 
-  <!-- demo -->
-  <section id="demo" aria-labelledby="demo-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="demo-h">Watch it work, tool calls and all</h2>
-        <p>This is a scripted demo with invented data. It shows the states a real run passes through: thinking, tool calls, an answer streamed word by word, an approval gate, and a failure that stops cleanly.</p>
-      </div>
-      <div class="demo-shell reveal">
-        <div class="demo-bar">
-          <span class="title">Ferro console</span>
-          <span class="state-pill" id="demo-state" data-state="idle"><span class="sdot" aria-hidden="true"></span><span id="demo-state-text">Idle</span></span>
-          <span class="spacer"></span>
-          <button class="btn btn-quiet demo-btn" id="demo-stop" type="button">Stop</button>
-          <button class="btn btn-primary demo-btn" id="demo-run" type="button">Run demo</button>
-        </div>
-        <div class="chat" id="chat" aria-label="Demo conversation"></div>
-        <p class="sr-only" id="demo-live" aria-live="polite" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></p>
-        <div class="composer">
-          <div class="chips" role="group" aria-label="Demo scenarios">
-            <button class="chip" type="button" data-scenario="invoice" aria-pressed="true">Invoice check</button>
-            <button class="chip" type="button" data-scenario="ticket" aria-pressed="false">Inbox triage</button>
-            <button class="chip" type="button" data-scenario="report" aria-pressed="false">Monday report</button>
-            <button class="chip" type="button" data-scenario="failure" aria-pressed="false">A sync that fails</button>
-          </div>
-          <form class="composer-form" id="composer-form">
-            <label for="composer-input" style="position:absolute;left:-9999px">Ask Ferro something</label>
-            <input id="composer-input" type="text" placeholder="Ask for invoices, tickets, a report, or a sync" autocomplete="off">
-            <button class="btn btn-primary" type="submit">Send</button>
-          </form>
-          <p class="demo-note">Front-end simulation. No data leaves this page, and the companies named in the demo are invented.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Act 2: the run ledger -->
+  <div class="doc">
+    <section class="act" id="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h">Run one yourself.</h2>
+      <p class="lede">This is a scripted demo with invented companies. It passes through the states a real run passes through, including the one where it stops and asks you, and the one where a tool does not answer.</p>
 
-  <!-- how a run works -->
-  <section class="band" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="how-h">A run has four beats, in this order</h2>
-        <p>The sequence is fixed on purpose. You can predict what Ferro will do next because it always does these four things.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <p class="n">1</p>
-          <h3>Plan in the open</h3>
-          <p>Ferro restates the task and lists the tools it intends to use. If the plan looks wrong, you stop it before anything runs.</p>
-        </div>
-        <div class="step reveal">
-          <p class="n">2</p>
-          <h3>Read before writing</h3>
-          <p>Tool calls start read-only: list, match, query. Each call and its result stay in the transcript where you can check them.</p>
-        </div>
-        <div class="step reveal">
-          <p class="n">3</p>
-          <h3>Ask at the boundary</h3>
-          <p>Sending, paying, deleting, or publishing needs a named human to approve. The approval card shows exactly what will happen.</p>
-        </div>
-        <div class="step reveal">
-          <p class="n">4</p>
-          <h3>Leave a record</h3>
-          <p>Every run ends with a summary and a log: what changed, what did not, and the queries behind any number it reports.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      <p class="command"><span class="prompt" aria-hidden="true">$</span><span id="typed-cmd" data-cmd="ferro run invoice-check --approve-before-send">ferro run invoice-check --approve-before-send</span><span class="caret" aria-hidden="true"></span></p>
 
-  <!-- capabilities -->
-  <section aria-labelledby="cap-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="cap-h">Three jobs it is actually good at</h2>
-        <p>Ferro is narrow by design. Pick a job to see the shape of its output. All figures are sample data from the demo world.</p>
+      <div class="scenarios" role="group" aria-label="Demo scenarios">
+        <button class="scenario-row" type="button" data-scenario="invoice" aria-pressed="true">
+          <span class="s-name">Invoice check</span><span class="s-desc">Fourteen supplier invoices against purchase orders. One does not match.</span>
+        </button>
+        <button class="scenario-row" type="button" data-scenario="ticket" aria-pressed="false">
+          <span class="s-name">Inbox triage</span><span class="s-desc">Twenty-three unread tickets, sorted by your rules, replies drafted not sent.</span>
+        </button>
+        <button class="scenario-row" type="button" data-scenario="report" aria-pressed="false">
+          <span class="s-name">Monday report</span><span class="s-desc">Orders, refunds, slowest suppliers — with the queries attached.</span>
+        </button>
+        <button class="scenario-row" type="button" data-scenario="failure" aria-pressed="false">
+          <span class="s-name">A sync that fails</span><span class="s-desc">The warehouse system does not answer. Watch it stop cleanly.</span>
+        </button>
       </div>
-      <div class="cap-grid">
-        <div class="cap-list" role="tablist" aria-label="Capabilities">
-          <button class="cap-row" role="tab" id="cap-tab-1" aria-selected="true" aria-controls="cap-panel-1" type="button">
-            <h3>Invoice checks</h3>
-            <p>Matches supplier invoices to purchase orders and flags the gaps worth a human look.</p>
-          </button>
-          <button class="cap-row" role="tab" id="cap-tab-2" aria-selected="false" aria-controls="cap-panel-2" type="button">
-            <h3>Inbox triage</h3>
-            <p>Routes tickets by topic and urgency, drafts replies, and never presses send itself.</p>
-          </button>
-          <button class="cap-row" role="tab" id="cap-tab-3" aria-selected="false" aria-controls="cap-panel-3" type="button">
-            <h3>Ops reporting</h3>
-            <p>Builds the weekly report from your warehouse, with the queries attached for checking.</p>
-          </button>
-        </div>
-        <div class="cap-stage">
-          <div class="cap-panel active" id="cap-panel-1" role="tabpanel" aria-labelledby="cap-tab-1">
-            <h3>Last week, checked in one run</h3>
-            <table class="ledger">
-              <thead><tr><th>Invoice</th><th>Supplier</th><th class="num">Amount</th><th>Result</th></tr></thead>
-              <tbody>
-                <tr><td class="mono">INV-2287</td><td>Halloway Print</td><td class="num">$2,310.00</td><td><span class="tag ok">Matched</span></td></tr>
-                <tr><td class="mono">INV-2291</td><td>Corvid Packaging</td><td class="num">$1,140.00</td><td><span class="tag warn">Gap $228</span></td></tr>
-                <tr><td class="mono">INV-2294</td><td>North Pier Freight</td><td class="num">$486.20</td><td><span class="tag ok">Matched</span></td></tr>
-                <tr><td class="mono">INV-2298</td><td>Corvid Packaging</td><td class="num">$920.00</td><td><span class="tag ok">Matched</span></td></tr>
-              </tbody>
-            </table>
-            <p class="muted" style="margin-top:18px;font-size:.9375rem">Fourteen invoices in the full run. Thirteen matched. One is held, unpaid, with a draft query waiting for approval.</p>
-          </div>
-          <div class="cap-panel" id="cap-panel-2" role="tabpanel" aria-labelledby="cap-tab-2">
-            <h3>Twenty-three tickets, sorted before coffee</h3>
-            <div class="mini-chat">
-              <p class="bubble">Export keeps timing out for our workspace. Second time this week.</p>
-              <p class="bubble me">Routed to you as an outage, grouped with one matching report. Draft reply attached, not sent.</p>
-              <p class="bubble">Why was I charged twice in December?</p>
-              <p class="bubble me">Billing. Sent to Priya with the account history and both charge records.</p>
-            </div>
-            <p class="muted" style="margin-top:18px;font-size:.9375rem">Rules are yours, written in plain sentences. Ferro shows its routing before it applies it.</p>
-          </div>
-          <div class="cap-panel" id="cap-panel-3" role="tabpanel" aria-labelledby="cap-tab-3">
-            <h3>Slowest suppliers by lead time, days</h3>
-            <div class="bar-row"><span>Halloway Print</span><span class="track"><span class="fill" style="display:block;width:94%"></span></span><span class="val">9.4</span></div>
-            <div class="bar-row"><span>Corvid Packaging</span><span class="track"><span class="fill" style="display:block;width:71%"></span></span><span class="val">7.1</span></div>
-            <div class="bar-row"><span>North Pier</span><span class="track"><span class="fill" style="display:block;width:68%"></span></span><span class="val">6.8</span></div>
-            <div class="bar-row"><span>Everyone else</span><span class="track"><span class="fill" style="display:block;width:32%"></span></span><span class="val">3.2</span></div>
-            <p class="muted" style="margin-top:18px;font-size:.9375rem">The report ships with its queries, so any number in it can be re-run and checked by a person.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- approvals -->
-  <section class="band" aria-labelledby="gate-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="gate-h">What needs approval, and what never will</h2>
-        <p>The boundary is written down, not inferred. These rules ship with every workspace and can only be tightened by an admin, never loosened by the agent.</p>
+      <div class="demo-controls">
+        <p class="state-line" id="demo-state" data-state="idle"><span id="demo-state-text">Idle</span></p>
+        <button class="btn" id="demo-stop" type="button" disabled>Stop</button>
+        <button class="btn btn-primary" id="demo-run" type="button">Run it</button>
       </div>
-      <div class="compare reveal" style="margin-top:0">
+
+      <div class="ledger" id="chat" aria-label="Demo run transcript">
+        <div class="msg user static-opening"><div class="who">You</div><div class="bubble">Morning. What needs my attention today?</div></div>
+        <div class="msg agent static-opening"><div class="who">Ferro</div><div class="bubble">Two things. INV-2291 does not match its purchase order — billed $1,140, covered $912, gap $228 — and the export job timed out for one workspace twice overnight. Everything else ran clean. The invoice is held, unpaid, until you say otherwise.</div></div>
+      </div>
+      <p class="sr-only" id="demo-live" aria-live="polite"></p>
+
+      <div class="composer">
+        <form class="composer-form" id="composer-form">
+          <label class="sr-only" for="composer-input">Ask Ferro something</label>
+          <input id="composer-input" type="text" placeholder="Ask for invoices, tickets, a report, or a sync" autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <p class="demo-note">Front-end simulation. No data leaves this page, and Corvid Packaging, Halloway Print and North Pier Freight are invented.</p>
+      </div>
+    </section>
+
+    <!-- Act 3: the spec sheet -->
+    <section class="spec" aria-labelledby="gate-h">
+      <h2 id="gate-h">What needs approval, and what never will.</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Approval boundary table">
         <table>
-          <caption class="mono" style="font-weight:400;color:var(--faint)">Approval boundary, default workspace policy</caption>
+          <caption>The boundary is written down, not inferred. Admins can tighten it. The agent cannot loosen it, and cannot edit its own rules.</caption>
           <thead><tr><th scope="col">Action</th><th scope="col">Ferro may</th><th scope="col">Needs a human</th></tr></thead>
           <tbody>
-            <tr><td>Read invoices, tickets, stock</td><td>Yes, any time</td><td>No</td></tr>
-            <tr><td>Draft emails and replies</td><td>Yes, into drafts</td><td>To send</td></tr>
-            <tr><td>Hold a payment</td><td>Yes, and say why</td><td>To release it</td></tr>
-            <tr><td>Pay an invoice</td><td>Never on its own</td><td>Always</td></tr>
-            <tr><td>Delete records</td><td>Never</td><td>Always, in the source system</td></tr>
-            <tr><td>Change its own rules</td><td>Never</td><td>Admin only</td></tr>
+            <tr><th scope="row">Read invoices, tickets, stock</th><td>Yes, any time</td><td>No</td></tr>
+            <tr><th scope="row">Draft emails and replies</th><td>Yes, into drafts</td><td>To send</td></tr>
+            <tr><th scope="row">Hold a payment</th><td>Yes, and say why</td><td>To release it</td></tr>
+            <tr><th scope="row">Pay an invoice</th><td>Never on its own</td><td>Always</td></tr>
+            <tr><th scope="row">Delete records</th><td>Never</td><td>Always, in the source system</td></tr>
+            <tr><th scope="row">Change its own rules</th><td>Never</td><td>Admin only</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:24px"><a href="security.html">Read the security page for the full model</a></p>
-    </div>
-  </section>
+      <p class="prose">The <a href="security.html">security page</a> states the rest of the model the same way: access grants, run logs, retention, and what Ferro does not claim.</p>
+    </section>
 
-  <!-- integrations index -->
-  <section aria-labelledby="int-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="int-h">It plugs into the tools you already run</h2>
-        <p>Connections are read-first. Write access is granted per tool, per workspace, and can be revoked in one click. The names below are categories in this fictional demo, not partner claims.</p>
+    <section class="spec" aria-labelledby="price-h">
+      <h2 id="price-h">Priced per finished run. Failed runs are free.</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Pricing table">
+        <table>
+          <caption>A run is one task from plan to record, however many tool calls it takes. Reading and drafting are part of the run.</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Runs included</th><th scope="col">Connected tools</th><th scope="col">Run logs kept</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Starter</th><td><span class="price">$0</span> / month</td><td>100 a month</td><td>1</td><td>30 days</td></tr>
+            <tr><th scope="row">Team</th><td><span class="price">$49</span> / month, then <span class="price">$0.40</span> a run</td><td>1,000 a month</td><td>5</td><td>12 months</td></tr>
+            <tr><th scope="row">Scale</th><td><span class="price">$199</span> / month, then <span class="price">$0.25</span> a run</td><td>5,000 a month</td><td>Unlimited</td><td>7 years</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="index-rows">
-        <div class="index-row reveal"><h3>Accounting</h3><p>Invoices, purchase orders, payment status. Read access covers checks; payment release stays human.</p><span class="meta">read + hold</span></div>
-        <div class="index-row reveal"><h3>Help desk</h3><p>Tickets, tags, assignment, draft replies. Sending is an approval-gated action.</p><span class="meta">read + draft</span></div>
-        <div class="index-row reveal"><h3>Warehouse</h3><p>Shipments, refunds, stock counts. Queries are logged with the report they feed.</p><span class="meta">read only</span></div>
-        <div class="index-row reveal"><h3>Drive and docs</h3><p>Reports and run logs land in a folder you choose. Ferro cannot see outside it.</p><span class="meta">scoped folder</span></div>
-        <div class="index-row reveal"><h3>Chat</h3><p>Approvals arrive where your team already talks, with the full context attached.</p><span class="meta">approve / reject</span></div>
-      </div>
-    </div>
-  </section>
+      <p class="prose">Approval gates are included on every plan; they are not an upsell. <a href="pricing.html">Full pricing</a>, including what counts as a run and what happens when you cancel.</p>
+    </section>
 
-  <!-- pricing teaser -->
-  <section class="band" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="price-h">Priced per run, not per seat</h2>
-        <p>A run is one task from plan to record. Reading and drafting are included. You pay when Ferro finishes work, and failed runs are free.</p>
-      </div>
-      <div class="plans">
-        <article class="plan reveal">
-          <h3>Starter</h3>
-          <p class="for">For a small team testing one job, like the weekly invoice check.</p>
-          <p class="price">$0<span class="per"> / month</span></p>
-          <p class="price-note">Waitlist batch one. Card not required.</p>
-          <ul>
-            <li><strong>100 runs</strong> a month</li>
-            <li><strong>1</strong> connected tool</li>
-            <li>Approval gates included</li>
-            <li>Run logs kept 30 days</li>
-          </ul>
-          <a class="btn btn-quiet" href="waitlist.html">Join the waitlist</a>
-        </article>
-        <article class="plan featured reveal">
-          <h3>Team</h3>
-          <p class="for">For operations teams running checks, triage, and reports every week.</p>
-          <p class="price">$49<span class="per"> / month</span></p>
-          <p class="price-note">Plus $0.40 per run past the included amount.</p>
-          <ul>
-            <li><strong>1,000 runs</strong> a month included</li>
-            <li><strong>5</strong> connected tools</li>
-            <li>Scheduled runs and chat approvals</li>
-            <li>Run logs kept 12 months</li>
-          </ul>
-          <a class="btn btn-primary" href="pricing.html">See full pricing</a>
-        </article>
-        <article class="plan reveal">
-          <h3>Scale</h3>
-          <p class="for">For larger operations with audit needs and custom approval rules.</p>
-          <p class="price">$199<span class="per"> / month</span></p>
-          <p class="price-note">Plus $0.25 per run past the included amount.</p>
-          <ul>
-            <li><strong>5,000 runs</strong> a month included</li>
-            <li><strong>Unlimited</strong> connected tools</li>
-            <li>Custom policies and SSO</li>
-            <li>Run logs kept 7 years</li>
-          </ul>
-          <a class="btn btn-quiet" href="pricing.html">Compare plans</a>
-        </article>
-      </div>
-    </div>
-  </section>
+    <section class="spec" aria-labelledby="tools-h">
+      <h2 id="tools-h">It reads the tools you already run.</h2>
+      <p class="prose">Accounting for invoices, purchase orders and payment status — read access covers the checks, payment release stays human. The help desk for tickets and draft replies; sending is approval-gated. The warehouse for shipments, refunds and stock, read only, with every query logged beside the report it feeds. Reports and run logs land in a drive folder you choose, and Ferro cannot see outside it. Approvals arrive in chat, where your team already talks, with the full context attached.</p>
+      <p class="prose">Connections are read-first. Write access is granted per tool, per workspace, and revoked in one click. These are categories in a fictional demo, not partner claims.</p>
+    </section>
 
-  <!-- faq -->
-  <section aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="faq-h">Questions people ask first</h2>
+    <section class="spec" id="join" aria-labelledby="join-h">
+      <h2 id="join-h">Batch one is small on purpose.</h2>
+      <p class="lede">Ferro onboards one workflow at a time, reviewed with your team before it runs alone — starting with the invoice check, where it earns its keep fastest. If it is a bad fit for the job you pick, we say so instead of queueing you anyway.</p>
+      <form id="waitlist-form" novalidate>
+        <div class="field">
+          <label for="wl-name">Your name</label>
+          <input id="wl-name" name="name" type="text" autocomplete="name" aria-describedby="wl-name-err">
+          <p class="field-error" id="wl-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="wl-email">Work email</label>
+          <input id="wl-email" name="email" type="email" autocomplete="email" aria-describedby="wl-email-err">
+          <p class="field-error" id="wl-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="wl-company">Company or team</label>
+          <input id="wl-company" name="company" type="text" autocomplete="organization" aria-describedby="wl-company-err">
+          <p class="field-error" id="wl-company-err"></p>
+        </div>
+        <div class="field">
+          <label for="wl-size">Team size</label>
+          <select id="wl-size" name="size" aria-describedby="wl-size-err">
+            <option value="">Choose a size</option>
+            <option value="1-10">1 to 10 people</option>
+            <option value="11-50">11 to 50 people</option>
+            <option value="51-200">51 to 200 people</option>
+            <option value="200+">More than 200 people</option>
+          </select>
+          <p class="field-error" id="wl-size-err"></p>
+        </div>
+        <div class="field">
+          <label id="wl-job-label">First job you would hand over</label>
+          <div class="radio-row" role="radiogroup" aria-labelledby="wl-job-label">
+            <label><input type="radio" name="job" value="invoices" checked> Invoice checks</label>
+            <label><input type="radio" name="job" value="triage"> Inbox triage</label>
+            <label><input type="radio" name="job" value="reports"> Ops reporting</label>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Request an invite</button>
+        <p class="form-hint">Demo form. Your details stay in this browser and are never sent anywhere.</p>
+      </form>
+      <div class="form-success" id="waitlist-success" role="status">
+        <p class="big">You are on the list, <span id="success-name">friend</span>.</p>
+        <p>Queue position <span class="queue-no" id="success-queue">#1,000</span>. In the real product, an invite would go to <span id="success-email" class="mono">your email</span> when your batch opens. Here, nothing was sent.</p>
+        <p><button class="btn" id="waitlist-again" type="button">Add another person</button></p>
       </div>
-      <div class="faq">
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">Can Ferro pay an invoice by itself?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div><p>No. Payment release always needs a named human, in every plan, and the agent cannot change that rule. Ferro can hold a payment and explain why. Releasing it is your click.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">What happens when a tool it depends on is down?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div><p>It retries twice, then stops and says so, leaving your data exactly as it found it. The demo above includes a failing sync so you can watch the behaviour. Failed runs are not billed.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">How do I check a number in a report?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div><p>Every report ships with the queries that produced it and the tool results from the run. Re-run the query in your own warehouse and the number should match. If it does not, the log shows where they diverged.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">Is any of this real?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div><p>Ferro is a fictional product built for a design lab. The demo, prices, and company names on this site are invented, and the waitlist form stores nothing on a server. The interaction patterns are the real subject.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- waitlist cta -->
-  <section class="band" aria-labelledby="join-h">
-    <div class="wrap wait-grid">
-      <div class="reveal">
-        <div class="section-head" style="margin-bottom:28px">
-          <h2 id="join-h">Join the waitlist</h2>
-          <p>Batch one opens to small operations teams first, because the invoice check is where Ferro earns its keep fastest. Tell us the job you would hand over first.</p>
-        </div>
-        <ul class="check-list">
-          <li><span class="tick" aria-hidden="true">✓</span><span><strong>One job at a time.</strong> Onboarding starts with a single workflow, reviewed with you before it runs alone.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Approval gates on from day one.</strong> Nothing sends, pays, or deletes without a named human.</span></li>
-          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Leave any time.</strong> Disconnect tools in one click and export every run log.</span></li>
-        </ul>
-      </div>
-      <div class="form-card reveal">
-        <form id="waitlist-form" novalidate>
-          <div class="field">
-            <label for="wl-name">Your name</label>
-            <input id="wl-name" name="name" type="text" autocomplete="name" aria-describedby="wl-name-err">
-            <p class="field-error" id="wl-name-err"></p>
-          </div>
-          <div class="field">
-            <label for="wl-email">Work email</label>
-            <input id="wl-email" name="email" type="email" autocomplete="email" aria-describedby="wl-email-err">
-            <p class="field-error" id="wl-email-err"></p>
-          </div>
-          <div class="field">
-            <label for="wl-company">Company or team</label>
-            <input id="wl-company" name="company" type="text" autocomplete="organization" aria-describedby="wl-company-err">
-            <p class="field-error" id="wl-company-err"></p>
-          </div>
-          <div class="field">
-            <label for="wl-size">Team size</label>
-            <select id="wl-size" name="size" aria-describedby="wl-size-err">
-              <option value="">Choose a size</option>
-              <option value="1-10">1 to 10 people</option>
-              <option value="11-50">11 to 50 people</option>
-              <option value="51-200">51 to 200 people</option>
-              <option value="200+">More than 200 people</option>
-            </select>
-            <p class="field-error" id="wl-size-err"></p>
-          </div>
-          <div class="field">
-            <label id="wl-job-label">First job you would hand over</label>
-            <div class="radio-row" role="radiogroup" aria-labelledby="wl-job-label">
-              <label><input type="radio" name="job" value="invoices" checked> Invoice checks</label>
-              <label><input type="radio" name="job" value="triage"> Inbox triage</label>
-              <label><input type="radio" name="job" value="reports"> Ops reporting</label>
-            </div>
-          </div>
-          <button class="btn btn-primary" type="submit" style="width:100%">Request an invite</button>
-          <p class="hint" style="margin-top:14px;font-size:.8125rem;color:var(--faint)">Demo form. Your details stay in this browser and are never sent anywhere.</p>
-        </form>
-        <div class="form-success" id="waitlist-success" role="status">
-          <p class="big">You are on the list, <span id="success-name">friend</span>.</p>
-          <p style="margin-top:16px;color:var(--muted)">Queue position <span class="queue-no" id="success-queue">#1,000</span>. In the real product, an invite would go to <span id="success-email" class="mono">your email</span> when your batch opens. Here, nothing was sent.</p>
-          <button class="btn btn-quiet" id="waitlist-again" type="button" style="margin-top:24px">Add another person</button>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <p style="font-weight:600;font-size:1.125rem">Ferro</p>
-        <p class="muted" style="margin-top:10px;max-width:34ch;font-size:.9375rem">A fictional agent for operations work, built for a design lab. Four skins, one liquid-metal mark.</p>
-      </div>
-      <div>
-        <h3>Product</h3>
-        <ul>
-          <li><a href="#demo">Demo</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="waitlist.html">Waitlist</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Trust</h3>
-        <ul>
-          <li><a href="security.html">Security</a></li>
-          <li><a href="security.html#controls">Controls</a></li>
-          <li><a href="security.html#status">Status</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Skins</h3>
-        <ul>
-          <li>Hypermodern glass</li>
-          <li>Corporate trust</li>
-          <li>Tacky neon</li>
-          <li>Minimal Swiss</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Ferro, a fictional company. Demo data throughout.</span>
-      <span class="mono">approval before action</span>
-    </div>
+  <div class="footer-row">
+    <a class="wordmark" href="index.html">FERRO</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#demo">Run</a><a href="pricing.html">Pricing</a>
+      <a href="security.html">Security</a><a href="waitlist.html">Waitlist</a>
+    </nav>
   </div>
+  <p class="footer-fine">Ferro is a fictional company built for a design lab. The demo, prices and supplier names are invented, and the waitlist form stores nothing on a server. The approval gate is the real subject.</p>
 </footer>
-<script src="js/main.js"></script>
+
+<script src="js/metal.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/stage.js"></script>
 </body>
 </html>

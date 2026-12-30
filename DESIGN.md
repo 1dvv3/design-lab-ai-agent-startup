@@ -1,82 +1,87 @@
 ---
 name: Ferro design system
-description: Conversational type around one liquid-metal object. Accent job is action and focus only. Display signature is body-size conversation, not poster type, in the default skin.
+description: Cast Iron. One run of the agent poured in liquid metal; the approval gate enacted, not described. One style, committed — no alternate looks.
 colors:
-  glass-canvas: "#0a0b0e"
-  glass-surface: "#12141a"
-  glass-surface-2: "#191c24"
-  glass-ink: "#f2f3f6"
-  glass-muted: "#a7abb8"
-  glass-accent: "#7dd8c3"
-  trust-canvas: "#f4f7fa"
-  trust-surface: "#ffffff"
-  trust-ink: "#12263f"
-  trust-muted: "#43566b"
-  trust-accent: "#1b5fc1"
-  neon-canvas: "#07060e"
-  neon-surface: "#100e1c"
-  neon-ink: "#f4f2ff"
-  neon-muted: "#c9c2e8"
-  neon-accent: "#22e6ff"
-  neon-accent-2: "#ff2e88"
-  swiss-canvas: "#f7f5f0"
-  swiss-surface: "#fffdf8"
-  swiss-ink: "#111110"
-  swiss-muted: "#4c4c48"
-  swiss-accent: "#d9001b"
+  ground: "#100f0e"
+  sheet: "#171514"
+  ink: "#ece7df"
+  muted: "rgba(236,231,223,.68)"
+  faint: "rgba(236,231,223,.52)"
+  line: "rgba(236,231,223,.16)"
+  line-strong: "rgba(236,231,223,.34)"
+  heat: "#ff5a1f"
+  bad: "#ff7a72"
 typography:
-  display: { family: "Instrument Sans", size: "clamp(2.4rem, 5.4vw, 4.6rem)", weight: 500, lineHeight: 1.02, tracking: "-0.035em" }
-  section: { family: "Instrument Sans", size: "clamp(1.7rem, 3vw, 2.5rem)", weight: 500, lineHeight: 1.08, tracking: "-0.025em" }
-  body: { family: "Instrument Sans", size: "1rem", weight: 400, lineHeight: 1.6 }
-  small: { family: "Instrument Sans", size: "0.875rem", weight: 400, lineHeight: 1.55 }
-  mono: { family: "IBM Plex Mono", size: "0.8125rem", weight: 400, lineHeight: 1.6 }
-rounded: { control: "10px", panel: "16px", pill: "999px" }
+  beat: { family: "Archivo variable", size: "clamp(1.75rem, 4.5vw, 3.5rem)", weight: 620, width: "112%", lineHeight: 1.05, tracking: "-0.02em" }
+  section: { family: "Archivo variable", size: "clamp(1.9rem, 3.6vw, 2.9rem)", weight: 650, width: "112%", lineHeight: 1.08, tracking: "-0.02em" }
+  body: { family: "Archivo variable", size: "1.0625rem", weight: 400, lineHeight: 1.6 }
+  small: { family: "Archivo variable", size: "0.875rem", weight: 400, lineHeight: 1.6 }
+  mono: { family: "IBM Plex Mono", size: "0.875rem", weight: 400, lineHeight: 1.6 }
+rounded: { everything-dom: "0" }
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
 components:
-  button-primary: { background: "{colors.glass-accent}", color: "#07110e", radius: "{rounded.pill}" }
-  panel: { background: "{colors.glass-surface}", border: "1px hairline", radius: "{rounded.panel}" }
+  button-primary: { background: "{colors.heat}", color: "#160a04", radius: "0", minHeight: "48px" }
+  approval: { background: "{colors.sheet}", border: "1px line-strong", heatEdge: "3px heat left, only while waiting" }
 ---
 
-# Ferro design notes
+# Ferro design notes (v2 — Cast Iron)
 
 ## Overview
-Ferro is a fictional agent for operations work: invoice checks, ticket triage, report assembly. The page talks at reading size and lets one object carry the drama. That object is a liquid-metal form rendered by a fragment shader. It melts between a disc, a rounded square, the letter F, a ring, and a play triangle. Everything else stays quiet: hairlines, one accent, generous space.
 
-Four skins remap the same tokens: hypermodern glass (default), corporate trust, tacky neon, minimal Swiss. The switcher is a native select in the header, persisted in localStorage, applied before paint by an inline script.
+Ferro is iron. V1 treated that as a logo pun across four switchable looks; v2 treats it as the material the whole site is cast from. One committed style: warm near-black ground, bone ink, hairlines, square machined edges on every DOM element so the liquid metal is the only soft thing on the page. The format is one run of the agent poured in metal — pool, sheet, gate, ingot — followed by a run ledger the visitor operates and a spec sheet. The approval gate is the product, so Act 1 teaches it physically (the droplet strains and does not pass) and Act 2 makes the visitor decide it.
 
 ## Colors
-Semantic roles only in components: `--canvas`, `--surface`, `--surface-2`, `--ink`, `--muted`, `--line`, `--accent`, `--on-accent`, `--focus`, plus semantic `--ok`, `--warn`, `--bad`. No raw hex in components.
 
-Accent job, every skin: primary action, focus ring, active state, links. Prohibited: section backgrounds, card fills, body text, decoration. Tacky neon is the one exemption. There the second neon, glow, scanlines, and chrome text are the genre, committed fully. Body text still holds 4.5:1 or better on its ground.
+One ground, one ink, hairlines. `--ground` warm iron near-black, `--sheet` one step up for ledger blocks, `--ink` bone, `--muted`/`--faint` bone at alpha for secondary text, `--line`/`--line-strong` for rules.
 
-Glass skin is dark because the metal object needs a dark stage to read as chrome. Trust and Swiss skins are light controls proving the layout does not depend on darkness.
+Heat orange has a written job and is prohibited everywhere else: hot metal in the shader, the waiting approval gate (edge + state square), the focus ring, and the one primary action per view. Never backgrounds, card fills, body text, decoration, or gradients. Semantic colour lives in the demo only: ok is ink (no mint), warn is heat, bad is `--bad` as text/border only.
+
+The shader palette is fixed and warm: deep warm grey, mid silver-grey, broad soft top light, heat-orange emissive rim driven by heat/gate state. Dull, heavy, pitted. No chrome environment stripes, no iridescence, no glow halo, no white orb — liquid chrome is the templating this design exists to refuse.
 
 ## Typography
-Instrument Sans for conversation and UI, IBM Plex Mono only for code, tool names, terminal lines, and data. Archivo and Space Grotesk load for the Swiss and neon display voices. Ratio 1.25 for UI steps, with the hero as a deliberate jump. Body floor 16px. Display tracking tightens with size. Sentence case everywhere except neon, where caps are period costume.
 
-The hero headline is two lines at conversational scale next to the object, first line ink, second line muted. No kicker above it. The typed terminal line under the actions is real content: it names the command that starts a run.
+Archivo variable for everything textual; the width axis is used sparingly (beat sentences and wordmark expanded, body normal) so type reads stamped rather than friendly. IBM Plex Mono only where earned: tool names/args/results, the typed command, the evidence line, the demo state line, tabular figures. Sentence case throughout; no uppercase display shouting, no eyebrow labels, no tags or chips. The object is the poster — beat sentences are large but there is no giant cropped wordmark and no 10:1 display jump.
+
+Beat 1 names the job and the approval boundary in one breath, with the literal evidence line (`INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held`) in viewport one. No small note under anything explaining the thing.
 
 ## Layout
-Content max 1240px, gutter clamp(20px, 4vw, 48px). Whitespace philosophy: space first, hairline second, surface lift third. Sections differ in structure: conversation hero, demo panel, numbered run sequence (a real sequence, so numbers earn their place), capability rows with a product visual, approval table, integration index rows, pricing, FAQ accordion, waitlist form.
+
+Three acts, then a spec sheet. No hero block, no section-head units, no alternating bands, no cards.
+
+- Act 1: pinned stage, ~320svh scroll (260svh mobile). Metal centre-stage, FERRO wordmark and plain text nav (Waitlist link always present), one beat sentence at a time across the foot, crossfading at progress thresholds. No buttons in the opening.
+- Act 2: run ledger at text measure, left-aligned to the gutter. Sentence heading, typed command, four scenario text rows, plain mono state line, transcript as hairline rows (who + text), tool calls as square mono blocks, approval as a heat-edged block with two square buttons.
+- Act 3: one continuous spec sheet — approval boundary table, pricing as a table, integrations as prose, waitlist form. FAQ lives on subpages, not index.
+- Subpages: same ground and header, spec-sheet layout, sentence headings, static ingot mark, no WebGL, no pin.
 
 ## Elevation and depth
-Border or surface lift, never both with a wide shadow. Glass skin uses blur only on the floating header pills and demo chrome, over the shader stage, for legibility. Other skins remove blur entirely. Neon adds glow because the variant demands it.
+
+None. No blur, no glass, no shadows, no DOM gradients (chrome lives only in the shader and the static fallback still). Depth is the metal's contact shadow and hairline structure.
 
 ## Shapes
-One radius geometry per skin: glass 16px panels and pill controls, trust 10px, Swiss 0, neon clipped corners on panels with pill buttons. The shader object is the only organic shape on the page.
+
+Radius 0 on every DOM element — buttons, panels, inputs, tables, state squares. The metal is the only organic shape. The F appears once, debossed as a stamp in the ingot, never as a morph target or chrome-ball logo.
 
 ## Components
-Header: floating islands (wordmark pill, nav pill, actions pill) with rolling-clone link labels on hover-capable pointers. Buttons: one filled primary per band, quiet secondary with hairline. Demo panel: state pill (idle, thinking, tool, answer, error), message list, tool-call cards with mono arguments and results, composer with scenario chips. Forms: labels above fields, inline errors naming the fix, success state in place. Tables: hairline rows, tabular numerals, right-aligned numbers.
 
-## Do's and Don'ts
-Do: keep the object as the single spectacle. Do: put numbers inside the sentence they prove. Do: label demo data as demo data.
-Don't: gradient text in default skins, purple to blue anything, icon tile card grids, stat strips, kickers above headings, glow outside neon, monospace as costume, arrows after every link, invented customer logos or testimonials.
-
-## Responsive behavior
-Below 860px the hero stacks with the object first at 4:3, nav collapses behind a menu button, demo tool cards wrap, tables scroll inside their own region with a visible label. Controls stay 44px or taller. No horizontal page overflow at 320px. Short wide screens shrink the hero object via a max-height query.
+Header: plain text wordmark left, text links right, underline on hover (heat underline), square Menu button on mobile. Buttons: one filled heat primary per view, quiet hairline secondary, both square, ≥48px. Ledger rows, tool blocks, approval/error blocks as above; the approval heat edge cools to ink once approved, to a hairline once declined or stopped — the record of the decision stays visible. State line carries a square indicator: faint idle, ink pulsing while working, heat pulsing while waiting for you, bad on error. Forms: labels above fields, inline errors naming the fix, success state in place. Tables: hairline rows, sentence captions, tabular numerals, scroll inside their own region on mobile.
 
 ## Motion
-Two easings do most work: `--ease-house` for reveals and theme change, `--ease-ui` for controls. Transform and opacity only. Reveals on about a third of sections. Shader pauses offscreen and when the tab hides, caps DPR at 1.5, and renders one static frame under reduced motion. Streaming text is the product demo, so it stays, with a stop control. Reduced motion makes streaming instant.
+
+One signature ease (`cubic-bezier(.25,.74,.22,.99)`) for DOM; springs and lerps for the metal, everything arriving a beat late. No reveal-on-scroll system: beat sentences change with scrub, Acts 2–3 are still, ledger rows enter with a 6px rise as they are written. Hover is underline/colour only; nothing lifts, nothing glows. Streaming text stays because it is the product, with Stop. Hand-rolled scrub with catch-up smoothing; no GSAP, no Lenis, native touch scroll untouched.
+
+## Responsive behavior
+
+Mobile is a composition, not a squeeze: stage pinned with the beat sentence below it, 260svh runway, touch drag moves the droplet on the horizontal axis (`touch-action: pan-y`), tap pokes, hold-heat disabled on touch. Ledger and spec sheet stack to one column, tool/approval blocks go full measure, tables scroll in-region with captions visible, targets ≥44px, no horizontal overflow at 390px or 320px.
+
+## Fallbacks
+
+Reduced motion: no pin or scrub, four beats stacked with the static ingot, instant streaming, identical content. No WebGL or context loss: static SVG ingot still. No JS: everything readable, demo opening exchange as static rows, command as text. From-states live in JS only, never `opacity:0` in CSS.
+
+## Do's and Don'ts
+
+Do: keep the metal the single spectacle and give every shape a meaning. Do: put numbers inside the sentence or evidence line they prove. Do: label demo data as demo data, show the failure case, let the gate actually wait.
+Don't: left one-liner hero with a small note under it. Don't: eyebrow labels, tags, chips, badges, state pills, chat bubbles, pricing cards, glass islands, pill radius. Don't: mint/violet accent, chrome orb, iridescence, glow. Don't: a second style, ever — commitment is the design.
 
 ## Known gaps
-No real backend: waitlist and demo are front-end simulations, labelled as such. No generated photography; product visuals are authored HTML and SVG. Shader letterform is an analytic SDF approximation of F, not a font outline.
+
+No real backend: waitlist and demo are front-end simulations, labelled as such. Shader frame time is verified under SwiftShader only; real-phone GPU timing is unmeasured (adaptive render scale is the guard). The ingot F is an SDF stamp approximation, not a font outline. No photography anywhere — the shader is the imagery, deliberately.

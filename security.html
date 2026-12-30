@@ -1,170 +1,88 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="glass">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security: Ferro</title>
+<title>Security — Ferro</title>
 <meta name="description" content="The Ferro security model: approval before action, records after everything. Fictional demo.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>
-(function(){try{var t=localStorage.getItem("ferro-skin");if(["glass","trust","neon","swiss"].indexOf(t)>=0)document.documentElement.setAttribute("data-theme",t);}catch(e){}
-document.documentElement.classList.add("js");})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="neon-marquee" aria-hidden="true"><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span><span>★ Ferro agent ★ now melting into shape ★ join the waitlist ★ approval before action ★</span></div>
-
 <header class="site-header">
-  <div class="header-row">
-    <a class="island wordmark" href="index.html" aria-label="Ferro home"><span class="mark" aria-hidden="true"></span>Ferro</a>
-    <div class="spacer"></div>
-    <nav class="island main-nav" id="main-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a></li>
-        <li><a href="index.html#demo"><span class="roll"><span>Demo</span><span aria-hidden="true">Demo</span></span></a></li>
-        <li><a href="pricing.html"><span class="roll"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a></li>
-        <li><a href="security.html" aria-current="page"><span class="roll"><span>Security</span><span aria-hidden="true">Security</span></span></a></li>
-        <li><a href="waitlist.html"><span class="roll"><span>Waitlist</span><span aria-hidden="true">Waitlist</span></span></a></li>
-      </ul>
-    </nav>
-    <div class="header-actions">
-      <div class="island skin-picker">
-        <label for="skin-select">Skin</label>
-        <select id="skin-select" aria-label="Choose a visual skin">
-          <option value="glass">Hypermodern glass</option>
-          <option value="trust">Corporate trust</option>
-          <option value="neon">Tacky neon</option>
-          <option value="swiss">Minimal Swiss</option>
-        </select>
-      </div>
-      <a class="btn btn-primary header-cta" href="waitlist.html" style="min-height:44px;padding:10px 20px">Join waitlist</a>
-      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
-    </div>
-  </div>
+  <a class="wordmark" href="index.html" aria-label="Ferro home">FERRO</a>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html#demo">Run</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="security.html" aria-current="page">Security</a></li>
+    </ul>
+  </nav>
+  <a class="nav-waitlist" href="waitlist.html">Waitlist</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
 </header>
 
 <main id="main">
-  <div class="page-hero">
-    <div class="wrap">
-      <h1>Approval before action. <span class="dim">Records after everything.</span></h1>
-      <p class="lede">Ferro is fictional, so this page describes the security model the product would ship with, written the way it should read before anyone connects a real tool. No badges, no borrowed logos, no claims about audits that have not happened.</p>
-      <p class="status-row" id="status" style="margin-top:28px"><span class="status-dot" aria-hidden="true"></span><span><strong>Demo status:</strong> all systems fictional. This page is static and collects nothing.</span></p>
-    </div>
+  <div class="page-head"><svg class="ingot" viewBox="0 0 460 300" aria-hidden="true" focusable="false">
+<defs><linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#6f675d"/><stop offset=".38" stop-color="#57504a"/>
+<stop offset=".72" stop-color="#332f2b"/><stop offset="1" stop-color="#1c1a18"/></linearGradient></defs>
+<path d="M70 78 L390 78 L424 232 L36 232 Z" fill="url(#iron)"/>
+<path d="M70 78 L390 78 L398 112 L62 112 Z" fill="#a79d8f" opacity=".32"/>
+<path d="M36 232 L424 232 L424 240 L36 240 Z" fill="#ff5a1f" opacity=".8"/>
+<path d="M196 118 h72 v20 h-46 v18 h34 v20 h-34 v34 h-26 Z" fill="#141210" opacity=".82"/></svg>
+    <h1>Approval before action. Records after everything.</h1>
+    <p class="lede">Ferro is fictional, so this page describes the security model the product would ship with, written the way it should read before anyone connects a real tool. No badges, no borrowed logos, no claims about audits that have not happened. All systems fictional; this page is static and collects nothing.</p>
   </div>
-
-  <section style="padding-top:32px" aria-labelledby="flow-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="flow-h">How a run moves through the boundary</h2>
-        <p>Read access and write access are separate grants. The approval gate sits between Ferro and every action that leaves the building.</p>
-      </div>
-      <div class="flow" role="img" aria-label="Diagram: your tools connect read-first to Ferro, Ferro drafts actions, a human approves at the gate, then the action runs and a log is written.">
-        <svg viewBox="0 0 920 210" aria-hidden="true">
-          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
-          <rect class="box" x="10" y="55" width="170" height="100" rx="12"/>
-          <text x="95" y="98" text-anchor="middle" font-size="17" font-weight="600">Your tools</text>
-          <text class="sub" x="95" y="122" text-anchor="middle">accounting, help desk,</text>
-          <text class="sub" x="95" y="140" text-anchor="middle">warehouse, drive</text>
-          <path class="arrow" d="M184 105 H238" marker-end="url(#arr)"/>
-          <text class="sub" x="211" y="92" text-anchor="middle">read-first</text>
-          <rect class="box" x="242" y="55" width="170" height="100" rx="12"/>
-          <text x="327" y="98" text-anchor="middle" font-size="17" font-weight="600">Ferro run</text>
-          <text class="sub" x="327" y="122" text-anchor="middle">plan, tool calls,</text>
-          <text class="sub" x="327" y="140" text-anchor="middle">draft actions</text>
-          <path class="arrow" d="M416 105 H470" marker-end="url(#arr)"/>
-          <rect class="box" x="474" y="45" width="180" height="120" rx="12" style="stroke:var(--warn);stroke-width:1.6"/>
-          <text x="564" y="92" text-anchor="middle" font-size="17" font-weight="600">Approval gate</text>
-          <text class="sub" x="564" y="116" text-anchor="middle">a named human sees</text>
-          <text class="sub" x="564" y="134" text-anchor="middle">exactly what will happen</text>
-          <path class="arrow" d="M658 105 H712" marker-end="url(#arr)"/>
-          <text class="sub" x="685" y="92" text-anchor="middle">approved</text>
-          <rect class="box" x="716" y="55" width="190" height="100" rx="12"/>
-          <text x="811" y="98" text-anchor="middle" font-size="17" font-weight="600">Action + log</text>
-          <text class="sub" x="811" y="122" text-anchor="middle">send, hold, publish,</text>
-          <text class="sub" x="811" y="140" text-anchor="middle">then write the record</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="controls" aria-labelledby="controls-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="controls-h">Controls, stated plainly</h2>
-      </div>
-      <dl class="spec">
+  <div class="doc page-body">
+    <section class="spec" aria-labelledby="flow-h">
+      <h2 id="flow-h">How a run moves through the boundary.</h2>
+      <ol class="flow">
+        <li><span class="n">Read</span><span><strong>Your tools connect read-first.</strong> Accounting, help desk, warehouse and drive are granted separately, per workspace.</span></li>
+        <li><span class="n">Draft</span><span><strong>Ferro plans in the open.</strong> Tool calls and draft actions stay in the transcript where you can check them.</span></li>
+        <li><span class="n">Ask</span><span><strong>A named human approves at the gate.</strong> Sending, paying, deleting and publishing wait here, with exactly what will happen on the card.</span></li>
+        <li><span class="n">Record</span><span><strong>The action runs, then the log is written.</strong> What changed, what did not, and who approved it.</span></li>
+      </ol>
+    </section>
+    <section class="spec" id="controls" aria-labelledby="controls-h">
+      <h2 id="controls-h">Controls, stated plainly.</h2>
+      <dl class="spec-list">
         <div><dt>Access grants</dt><dd>Per tool, per workspace, read and write granted separately. Revoking a grant stops new runs immediately and is logged.</dd></div>
         <div><dt>Approval boundary</dt><dd>Sending, paying, deleting, and publishing require a named human. Admins can tighten the boundary. The agent cannot loosen it, and cannot edit its own rules.</dd></div>
         <div><dt>Run logs</dt><dd>Every run records the plan, each tool call with its arguments, each result, who approved what, and what changed. Logs export as CSV and JSON.</dd></div>
-        <div><dt>Data retention</dt><dd>Tool results are kept only as long as the run log retention for your plan: 30 days on Starter, 12 months on Team, 7 years on Scale. Disconnecting a tool starts a 30-day export window, then deletion.</dd></div>
-        <div><dt>Failure behaviour</dt><dd>If a connected tool stops answering, Ferro retries twice, then stops without partial writes where the tool allows it, and reports exactly what did and did not change.</dd></div>
+        <div><dt>Data retention</dt><dd>Tool results are kept only as long as the run-log retention for your plan: 30 days on Starter, 12 months on Team, 7 years on Scale. Disconnecting a tool starts a 30-day export window, then deletion.</dd></div>
+        <div><dt>Failure behaviour</dt><dd>If a connected tool stops answering, Ferro retries twice, then stops without partial writes where the tool allows it, and reports exactly what did and did not change. Failed runs are not billed.</dd></div>
         <div><dt>Training</dt><dd>Customer data is not used to train models. That sentence is short because it should be.</dd></div>
         <div><dt>Encryption</dt><dd>TLS in transit, encryption at rest, keys managed per workspace on Scale. Specifics would be published with the real product, with the auditor named.</dd></div>
         <div><dt>What we do not claim</dt><dd>No SOC 2 badge, no ISO logo, no penetration-test summary, because Ferro does not exist. A real version of this page would link the reports or say plainly that they are in progress.</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section aria-labelledby="sub-h">
-    <div class="wrap two-col">
-      <div class="prose">
-        <h2 id="sub-h">Subprocessors, in the open</h2>
-        <p>A real Ferro would list every company that touches customer data, what it touches, and where. In this fictional version the list is illustrative: a cloud host for the run service, a model provider for inference, and an email sender for invites.</p>
-        <p><strong>The commitment that matters:</strong> the list changes only with 30 days notice, and connecting a new tool never silently adds a new subprocessor.</p>
-      </div>
-      <div class="prose">
-        <h2>Reporting a problem</h2>
-        <p>If this were a live product, security reports would go to a monitored address with a published response target: acknowledge in one business day, triage in three, and credit the reporter with permission.</p>
-        <p>For this demo, the honest equivalent is the repository itself. The code you are reading is the whole system. There is no server behind it.</p>
-        <p><a href="waitlist.html">Join the waitlist</a> or <a href="index.html#demo">watch the demo run</a>.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+    <section class="spec" aria-labelledby="sub-h">
+      <h2 id="sub-h">Subprocessors, in the open.</h2>
+      <p class="prose">A real Ferro would list every company that touches customer data, what it touches, and where. In this fictional version the list is illustrative: a cloud host for the run service, a model provider for inference, and an email sender for invites.</p>
+      <p class="prose"><strong>The commitment that matters:</strong> the list changes only with 30 days notice, and connecting a new tool never silently adds a new subprocessor.</p>
+      <div class="qa"><h3>What happens when a tool it depends on is down?</h3>
+        <p>It retries twice, then stops and says so, leaving your data exactly as it found it. The <a href="index.html#demo">demo</a> includes a failing sync so you can watch the behaviour.</p></div>
+      <div class="qa"><h3>How do I check a number in a report?</h3>
+        <p>Every report ships with the queries that produced it and the tool results from the run. Re-run the query in your own warehouse and the number should match. If it does not, the log shows where they diverged.</p></div>
+      <p class="prose">Reporting a problem: if this were a live product, reports would go to a monitored address — acknowledge in one business day, triage in three, credit with permission. For this demo, the honest equivalent is the repository itself. There is no server behind it.</p>
+    </section>
+  </div>
 </main>
 <footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <p style="font-weight:600;font-size:1.125rem">Ferro</p>
-        <p class="muted" style="margin-top:10px;max-width:34ch;font-size:.9375rem">A fictional agent for operations work, built for a design lab. Four skins, one liquid-metal mark.</p>
-      </div>
-      <div>
-        <h3>Product</h3>
-        <ul>
-          <li><a href="#demo">Demo</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="waitlist.html">Waitlist</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Trust</h3>
-        <ul>
-          <li><a href="security.html">Security</a></li>
-          <li><a href="security.html#controls">Controls</a></li>
-          <li><a href="security.html#status">Status</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Skins</h3>
-        <ul>
-          <li>Hypermodern glass</li>
-          <li>Corporate trust</li>
-          <li>Tacky neon</li>
-          <li>Minimal Swiss</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Ferro, a fictional company. Demo data throughout.</span>
-      <span class="mono">approval before action</span>
-    </div>
+  <div class="footer-row">
+    <a class="wordmark" href="index.html">FERRO</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#demo">Run</a><a href="pricing.html">Pricing</a>
+      <a href="security.html">Security</a><a href="waitlist.html">Waitlist</a>
+    </nav>
   </div>
+  <p class="footer-fine">Ferro is a fictional company built for a design lab. The demo, prices and supplier names are invented, and the waitlist form stores nothing on a server. The approval gate is the real subject.</p>
 </footer>
-<script src="js/main.js"></script>
+<script src="js/stage.js"></script>
 </body>
 </html>
