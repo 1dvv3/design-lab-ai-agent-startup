@@ -157,6 +157,104 @@
   if ("requestIdleCallback" in window) requestIdleCallback(mountMetal, { timeout: 1200 });
   else setTimeout(mountMetal, 200);
 
+  /* ---------- hero: hand it a job ----------
+     The microinteraction is the product in miniature. Pick a job and the
+     iron gathers into the sheet (reading), stops at the gate (held, heat
+     rim), and waits — the evidence line shows what it is holding. Then it
+     cools and melts back to the pool, still holding it. Nothing is sent;
+     that is the point. Scrolling cancels: the pour owns the metal then. */
+  var JOBS = {
+    invoices: {
+      working: "reading 14 invoices against purchase orders",
+      found: "13 matched · 1 does not",
+      evidence: "INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held"
+    },
+    tickets: {
+      working: "reading 23 unread tickets",
+      found: "6 billing · 2 outage reports · 15 replies drafted",
+      evidence: "2 outage reports · same workspace · replies drafted, unsent · held"
+    },
+    report: {
+      working: "querying shipments, refunds, supplier lead times",
+      found: "1,284 shipped · 31 refunds · slowest: Halloway Print, 9.4 days",
+      evidence: "Monday report drafted · queries attached · not sent · held"
+    }
+  };
+  var jobBtns = $$(".job[data-job]");
+  var heroEvidence = $("#hero-evidence");
+  var heroStatus = $("#hero-status");
+  var jobRunning = false;
+  var jobRaf = null;
+
+  function setJobPressed(name) {
+    jobBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-job") === name));
+      b.disabled = jobRunning;
+    });
+  }
+  function endJobRun(cancelled) {
+    jobRunning = false;
+    if (jobRaf) cancelAnimationFrame(jobRaf);
+    jobRaf = null;
+    if (mounted && metal.setWarmth) metal.setWarmth(0);
+    if (cancelled && heroStatus) heroStatus.textContent = "";
+    jobBtns.forEach(function (b) { b.disabled = false; });
+  }
+  function runJob(name) {
+    var job = JOBS[name];
+    if (!job || jobRunning) return;
+    setJobPressed(name);
+    if (reduced) {
+      if (heroEvidence) heroEvidence.textContent = job.evidence;
+      if (heroStatus) heroStatus.textContent = "waiting for you";
+      return;
+    }
+    jobRunning = true;
+    setJobPressed(name);
+    var start = performance.now();
+    /* [endMs, progressFrom, progressTo, status] — sheet, hold, gate, hold, melt */
+    var phases = [
+      [1000, 0, 0.34, job.working],
+      [1700, 0.34, 0.34, job.found],
+      [2600, 0.34, 0.66, "waiting for you"],
+      [4400, 0.66, 0.66, "waiting for you"],
+      [5600, 0.66, 0, ""]
+    ];
+    var evidenceSwapped = false, gateSet = false;
+    if (mounted && metal.setWarmth) metal.setWarmth(0.22);
+    function frame(now) {
+      if (!jobRunning) return;
+      var t = now - start;
+      var phase = phases[phases.length - 1], prevEnd = 0;
+      for (var i = 0; i < phases.length; i++) {
+        if (t <= phases[i][0]) { phase = phases[i]; prevEnd = i ? phases[i - 1][0] : 0; break; }
+      }
+      var f = Math.min(1, Math.max(0, (t - prevEnd) / (phase[0] - prevEnd)));
+      var eased = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+      var progress = phase[1] + (phase[2] - phase[1]) * eased;
+      if (mounted) metal.setProgress(progress);
+      if (heroStatus && heroStatus.textContent !== phase[3]) heroStatus.textContent = phase[3];
+      if (t >= 1700 && !evidenceSwapped) {
+        evidenceSwapped = true;
+        if (heroEvidence) heroEvidence.textContent = job.evidence;
+      }
+      if (t >= 2000 && !gateSet) {
+        gateSet = true;
+        if (mounted) metal.setGate(true);
+      }
+      if (t >= 4400 && mounted && metal.setWarmth) metal.setWarmth(0);
+      if (t >= phases[phases.length - 1][0]) { endJobRun(false); return; }
+      jobRaf = requestAnimationFrame(frame);
+    }
+    jobRaf = requestAnimationFrame(frame);
+  }
+  jobBtns.forEach(function (b) {
+    b.addEventListener("click", function () { runJob(b.getAttribute("data-job")); });
+  });
+  window.addEventListener("scroll", function () {
+    if (jobRunning) endJobRun(true);
+  }, { passive: true });
+
   if (reduced) return; /* stacked beats, static ingot, identical content */
 
   document.documentElement.classList.add("pour-live");
@@ -183,7 +281,7 @@
     shown += (target - shown) * (1 - Math.exp(-dt * 7));
     if (Math.abs(target - shown) < 0.0004) shown = target;
     velocity *= 0.92;
-    if (mounted) {
+    if (mounted && !jobRunning) {
       metal.setProgress(shown);
       if (Math.abs(velocity) > 0.001) metal.setVelocity(velocity);
     }

@@ -32,7 +32,7 @@
   <div class="pour" id="pour" data-beat="1">
     <div class="pour-pin">
       <div class="stage" id="stage" tabindex="0"
-           aria-label="A pool of liquid iron. Push it with your pointer, hold to heat it, scroll to pour it through one run of the agent.">
+           aria-label="A pool of liquid iron. Hand it a job below and it gathers into the shape of the work, then stops at the gate and waits for you. You can also push it with your pointer, hold to heat it, and scroll to pour one full run.">
         <canvas id="metal" aria-hidden="true"></canvas>
         <svg class="fallback" viewBox="0 0 460 300" aria-hidden="true" focusable="false">
           <defs>
@@ -49,9 +49,9 @@
       </div>
       <div class="beats">
         <section class="beat" data-beat="1" data-active="true" aria-label="The job">
-          <h1 class="beat-text">Ferro does the checks nobody has time for — and asks before anything leaves the building.</h1>
-          <p class="beat-instruction">Push the iron around. Hold to heat it. Scroll to pour one run.</p>
-          <p class="evidence"><span class="held">INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held</span></p>
+          <h1 class="beat-text">Ferro does the checks nobody has time for.</h1>
+          <p class="hand-it">Hand it <span class="job-wrap"><button class="job" type="button" data-job="invoices" aria-pressed="true">the invoices</button>,</span> <span class="job-wrap"><button class="job" type="button" data-job="tickets" aria-pressed="false">the tickets</button>,</span> or <span class="job-wrap"><button class="job" type="button" data-job="report" aria-pressed="false">the Monday report</button>.</span></p>
+          <p class="evidence"><span class="held" id="hero-evidence">INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held</span><span class="hero-status" id="hero-status" aria-live="polite"></span></p>
         </section>
         <section class="beat" data-beat="2" aria-label="Reading">
           <p class="beat-text">It reads invoices, tickets and stock. It writes nothing yet.</p>
@@ -87,6 +87,9 @@
         <button class="scenario-row" type="button" data-scenario="report" aria-pressed="false">
           <span class="s-name">Monday report</span><span class="s-desc">Orders, refunds, slowest suppliers — with the queries attached.</span>
         </button>
+        <button class="scenario-row" type="button" data-scenario="overdue" aria-pressed="false">
+          <span class="s-name">Chase what's overdue</span><span class="s-desc">Four invoices past due. Reminders drafted, one customer already paid.</span>
+        </button>
         <button class="scenario-row" type="button" data-scenario="failure" aria-pressed="false">
           <span class="s-name">A sync that fails</span><span class="s-desc">The warehouse system does not answer. Watch it stop cleanly.</span>
         </button>
@@ -107,7 +110,7 @@
       <div class="composer">
         <form class="composer-form" id="composer-form">
           <label class="sr-only" for="composer-input">Ask Ferro something</label>
-          <input id="composer-input" type="text" placeholder="Ask for invoices, tickets, a report, or a sync" autocomplete="off">
+          <input id="composer-input" type="text" placeholder="Ask for invoices, tickets, a report, overdue chases, or a sync" autocomplete="off">
           <button class="btn" type="submit">Send</button>
         </form>
         <p class="demo-note">Front-end simulation. No data leaves this page, and Corvid Packaging, Halloway Print and North Pier Freight are invented.</p>

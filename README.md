@@ -17,7 +17,7 @@ Subpages are documents from the same foundry: same header, square edges, sentenc
 
 Warm near-black ground (`#100f0e`), bone ink (`#ece7df`), hairlines, square machined corners on every DOM element so the metal is the only soft thing on the page. No blur, no glass, no glow halos, no DOM gradients. Heat orange (`#ff5a1f`) is quarantined to four jobs: hot metal, the waiting gate, the focus ring, and the one primary action per view. Archivo variable (width axis for beat sentences and the wordmark) plus IBM Plex Mono only where it is earned — tool names, the typed command, the evidence line, tabular figures.
 
-There is no hero block. Viewport one is the pool, one sentence naming the job and the approval boundary in the same breath, one line of instruction as copy, and the evidence line in mono: `INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held`. A plain Waitlist link sits in the nav throughout the pour.
+There is no hero block. Viewport one is the pool, one sentence naming the job, and the interaction set as a sentence: "Hand it **the invoices**, **the tickets**, or **the Monday report**." Pick one and the iron runs the job in miniature — gathers into the sheet while a mono status line reports what it found, stops at the gate heat-rimmed, and waits; the evidence line shows what it is holding (`INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held`). Then it cools and melts back to the pool, still holding it. Nothing is sent; that is the point. Scrolling cancels the miniature and the pour takes over. A plain Waitlist link sits in the nav throughout.
 
 ## Signature technique: raw WebGL liquid iron
 
@@ -32,7 +32,7 @@ Material rules are deliberate: dull, heavy, warm-grey cast iron with broad soft 
 
 Interaction, all arriving a beat late like mass:
 
-- Pointer: the satellite droplet follows on a spring, stretches along its velocity, merges into the body via smooth-min surface tension and snaps free when pulled away. The surface bulges toward the pointer and the light drags with it. First ~2s the droplet orbits once to demonstrate itself; any input cancels.
+- Pointer: the droplet is attention, not a cursor pet. It pulls out of the body toward a nearby hand on a spring — stretching along its velocity, surface bulging to meet it, light dragging with the hand — and snaps home when the hand leaves. It never chases across the stage. On load it reaches up once, as if listening, then merges back; any input cancels.
 - Press and hold (or hold Space with the stage focused) heats: rim goes emissive, metal softens and spreads. Release cools over ~2s. Arrow keys move the droplet target.
 - Click/tap pokes: ripple ring, droplet kicked away.
 - Scroll scrubs the pour (hand-rolled, catch-up lerp — no GSAP/Lenis, one pinned act does not need them); scroll velocity sloshes the form. The gate beat holds for a full screen of scroll; scrolling harder only increases the strain.
@@ -44,7 +44,9 @@ Performance: DPR cap 1.5 desktop / 1.25 mobile with adaptive render-scale step-d
 
 ## The run ledger
 
-`js/demo.js` is v1's streaming demo state machine rebuilt as a ledger: four scripted runs (invoice check, inbox triage, Monday report, a sync that fails), scenario choice as plain text rows, the typed command `ferro run invoice-check --approve-before-send` opening the ledger, tool-call cards with mono args and results, word-by-word streaming with punctuation pauses, and a state line in plain mono text (Thinking / Running invoices.list / Waiting for you).
+`js/demo.js` is v1's streaming demo state machine rebuilt as a ledger: five scripted runs (invoice check, inbox triage, Monday report, chasing what's overdue, a sync that fails), scenario choice as plain text rows, the typed command `ferro run invoice-check --approve-before-send` opening the ledger, tool-call cards with mono args and results, word-by-word streaming with punctuation pauses, and a state line in plain mono text (Thinking / Running invoices.list / Waiting for you).
+
+Each run behaves like an agent, not a chatbot: Ferro posts a plan before touching a tool and ticks rows off as steps land — the last row is usually the gate, and it only ticks after you decide. Mid-run it asks instead of guessing (the triage run checks whether two outage reports are one incident). Approval blocks show the actual draft, editable before sending, and the sent version is noted in the log. The overdue run catches a customer who already paid and removes them before drafting. Every finished run ends with its record: `run ae29 · 2 tool calls · 1 decision by you · 7s · $0.40 · logged, checkable`.
 
 The invoice run stops at a heat-edged approval block and genuinely waits; the branch is the visitor's click. The failure run times out, stops cleanly with nothing half-synced, and offers retry. Stop cancels mid-run, including a waiting gate. The ledger follows its own foot while it writes, and stops chasing if you scroll away. Screen readers get finished answers via a polite live region, not the token stream. The composer routes free text to scenarios by keyword.
 

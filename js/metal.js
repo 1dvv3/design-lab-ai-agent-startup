@@ -85,7 +85,7 @@
 (function (global) {
   "use strict";
 
-  var SCALE = 1.18; // stage-space half-height; must match shader p = uv * SCALE
+  var SCALE = 1.08; // stage-space half-height; must match shader p = uv * SCALE
 
   var VERT = [
     "attribute vec2 aPos;",
@@ -146,11 +146,11 @@
     "}",
     "float shapePool(vec2 p){",
     "  float ang = atan(p.y + 0.02, p.x);",
-    "  float r = 0.63 + 0.020*sin(ang*3.0 + uTime*0.22*uWobble)",
-    "                 + 0.012*sin(ang*5.0 - uTime*0.16*uWobble);",
-    "  vec2 q = vec2(p.x, (p.y + 0.02)*1.58);",
+    "  float r = 0.68 + 0.010*sin(ang*3.0 + uTime*0.22*uWobble)",
+    "                 + 0.006*sin(ang*5.0 - uTime*0.16*uWobble);",
+    "  vec2 q = vec2(p.x, (p.y + 0.02)*1.42);",
     "  float d = (length(q) - r)*0.80;",
-    "  d = max(d, -(p.y + 0.44));", /* puddle sits: flattish underside */
+    "  d = max(d, -(p.y + 0.46));", /* puddle sits: flattish underside */
     "  return d + wobble(p, 0.010 + 0.022*uHeat + 0.030*abs(uVelocity));",
     "}",
     "float shapeSheet(vec2 p){",
@@ -201,7 +201,7 @@
     "  d -= 0.028*uHeat*uLiquid;",                /* hot metal spreads */
     "  if (uPointerAmt > 0.01) {",
     "    float pd = length(p - uPointer);",
-    "    d -= 0.055*uPointerAmt*uLiquid*exp(-pd*pd*5.5);", /* surface reaches for the hand */
+    "    d -= 0.078*uPointerAmt*uLiquid*exp(-pd*pd*5.5);", /* surface reaches for the hand */
     "  }",
     "  if (uRipple.w > 0.001) {",
     "    float rd = length(p - uRipple.xy);",
@@ -217,9 +217,12 @@
     "  float d = scene(p);",
     "  float aa = 2.2/min(uRes.x, uRes.y)*" + SCALE.toFixed(2) + ";",
     "  if (d > 0.24) discard;", /* outside form + contact shadow: done */
-    "  if (d > aa) {", /* contact shadow only — grounds it, never a glow */
-    "    float sh = smoothstep(0.24, 0.02, d)*smoothstep(0.30, -0.55, p.y)*0.40;",
-    "    gl_FragColor = vec4(vec3(0.0), sh*smoothstep(aa, aa*3.0, d));",
+    "  if (d > aa) {", /* contact shadow + faint warm floor reflection */
+    "    float sh = smoothstep(0.24, 0.02, d)*smoothstep(0.30, -0.55, p.y)*0.42;",
+    "    float refl = smoothstep(0.24, 0.0, d)*smoothstep(-0.30, -0.52, p.y)",
+    "               *smoothstep(-1.05, -0.62, p.y)*0.10;",
+    "    vec3 floorCol = vec3(0.30, 0.16, 0.08)*refl;",
+    "    gl_FragColor = vec4(floorCol, (sh + refl)*smoothstep(aa, aa*3.0, d));",
     "    return;",
     "  }",
     "  float alpha = smoothstep(aa, -aa, d);",
@@ -237,26 +240,32 @@
     "  float gateW = clamp(1.0 - abs(bt - 2.0), 0.0, 1.0);",
     "  float ingotW = clamp(bt - 2.0, 0.0, 1.0);",
     "  /* --- cast-iron body: warm grey ladder, broad light, matte --- */",
-    "  vec3 deep = vec3(0.088, 0.080, 0.074);",
-    "  vec3 mid  = vec3(0.235, 0.218, 0.200);",
-    "  vec3 top  = vec3(0.385, 0.358, 0.325);",
+    "  vec3 deep = vec3(0.105, 0.096, 0.088);",
+    "  vec3 mid  = vec3(0.305, 0.282, 0.256);",
+    "  vec3 top  = vec3(0.545, 0.508, 0.462);",
     "  vec3 col = mix(deep, mid, smoothstep(-0.68, 0.12, p.y));",
-    "  col = mix(col, top, smoothstep(0.12, 0.78, p.y)*0.72);",
+    "  col = mix(col, top, smoothstep(0.12, 0.78, p.y)*0.78);",
     "  vec3 lightDir = normalize(vec3(",
     "    mix(-0.42, uPointer.x*0.65, uPointerAmt*0.65),",
     "    mix(0.62, 0.34 + uPointer.y*0.45, uPointerAmt*0.65), 0.78));",
     "  float diff = clamp(dot(n, lightDir), 0.0, 1.0);",
-    "  col *= 0.70 + 0.58*diff;",
-    "  float spec = pow(max(dot(reflect(-lightDir, n), vec3(0.0, 0.0, 1.0)), 0.0), 20.0);",
-    "  col += vec3(0.82, 0.77, 0.70)*spec*0.14;", /* dull sheen, never a chrome glint */,
-    "  col += vec3(0.10, 0.095, 0.088)*smoothstep(0.45, 0.95, n.y)*0.55;", /* top edge catches light */,
+    "  col *= 0.66 + 0.72*diff;",
+    "  float spec = pow(max(dot(reflect(-lightDir, n), vec3(0.0, 0.0, 1.0)), 0.0), 26.0);",
+    "  col += vec3(0.88, 0.82, 0.74)*spec*0.30;", /* broad dull sheen: metal, not stone */,
+    "  /* soft sheen band across the liquid surface, following the top contour */",
+    "  float sheenY = 0.16 + 0.10*sin(p.x*1.5 + 0.6);",
+    "  float sheen = exp(-pow((p.y - sheenY)*3.4, 2.0))*uLiquid;",
+    "  col += vec3(0.34, 0.31, 0.27)*sheen*0.45*(0.55 + 0.45*diff);",
+    "  col += vec3(0.13, 0.12, 0.11)*smoothstep(0.45, 0.95, n.y)*0.6;", /* top edge catches light */,
+    "  /* warm bounce off the floor onto the underside */",
+    "  col += vec3(0.16, 0.08, 0.035)*smoothstep(0.1, -0.55, p.y)*0.5;",
     "  float edge = smoothstep(0.10, 0.0, abs(d));",
-    "  col *= 1.0 - edge*0.12;", /* dark cast edge defines the silhouette */,
+    "  col *= 1.0 - edge*0.10;", /* dark cast edge defines the silhouette */,
     "  /* mottling + pitting: cast, not polished */",
     "  float n1 = noise(p*5.0);",
     "  float n2 = noise(p*14.0);",
-    "  col *= 0.93 + 0.14*(n1*0.62 + n2*0.38);",
-    "  col *= 1.0 - smoothstep(0.74, 0.92, n2)*0.08;",
+    "  col *= 0.95 + 0.10*(n1*0.62 + n2*0.38);",
+    "  col *= 1.0 - smoothstep(0.78, 0.94, n2)*0.045;",
     "  float band = sin(p.y*9.0 + n1*4.5 + uTime*0.12*uWobble);",
     "  col *= 1.0 + band*0.022*uLiquid;", /* slow flow bands while liquid */,
     "  /* --- sheet: ledger grooves, one row warmed (the gap row) --- */",
@@ -318,6 +327,7 @@
     this.progress = 0;
     this.velocity = 0;
     this.heat = 0;
+    this.warmth = 0; /* external heat floor (hero task run), via setWarmth */
     this.holding = false;
     this.holdSince = 0;
     this.gateExplicit = false;
@@ -627,7 +637,7 @@
 
     /* heat: ramp ~1.2s under hold (after a short delay so taps don't heat),
        cool over ~2s. Touch never hold-heats; scroll velocity warms the gate. */
-    var heatTarget = 0;
+    var heatTarget = this.warmth;
     if (this.holding && now - this.holdSince > 160) heatTarget = 1;
     if (this.pointer.coarse) heatTarget = Math.max(heatTarget, Math.abs(this.velocity) * this.gateWeight() * 0.45);
     var rate = heatTarget > this.heat ? dt / 1.2 : dt / 2.0;
@@ -651,21 +661,32 @@
     var amtTarget = this.pointer.active ? 1 : 0;
     this.pointer.amt += (amtTarget - this.pointer.amt) * (1 - Math.exp(-dt * 7));
 
-    /* droplet target: intro orbit -> pointer -> settle into the body */
+    /* droplet target: intro reach -> hand (only when near) -> settle home.
+       The droplet is attention, not a cursor pet: it pulls out of the body
+       toward a nearby hand and snaps home when the hand leaves. It never
+       chases across the stage. */
     this.introT += dt;
     var drop = this.drop;
     var targetR = 0.125;
     if (!this.interacted && this.introT < 2.0 && this.progressTarget < 0.15) {
-      var a = -0.5 + this.introT * 1.55;
-      var rad = 0.80 - Math.max(0, this.introT - 1.35) * 0.95;
-      drop.tx = Math.cos(a) * rad;
-      drop.ty = Math.sin(a) * rad * 0.72 + 0.05;
+      /* demonstrate once: reach up-right as if listening, then merge back */
+      var reach = Math.sin(Math.min(this.introT / 2.0, 1) * Math.PI);
+      drop.tx = 0.0 + reach * 0.40;
+      drop.ty = -0.08 + reach * 0.30;
+      targetR = 0.07 + reach * 0.045;
     } else if (this.pointer.active) {
-      drop.tx = this.pointer.x;
-      drop.ty = this.pointer.y;
+      var pDist = Math.hypot(this.pointer.x, this.pointer.y + 0.02);
+      if (pDist < 1.08) {
+        var clampR = Math.min(pDist, 0.92) / (pDist || 1);
+        drop.tx = this.pointer.x * clampR;
+        drop.ty = (this.pointer.y + 0.02) * clampR - 0.02;
+      } else {
+        drop.tx = 0.0; drop.ty = -0.08; /* hand too far: attention returns */
+        targetR = 0.07;
+      }
     } else {
-      drop.tx = 0.04; drop.ty = -0.04; /* merges home */
-      targetR = 0.085;
+      drop.tx = 0.0; drop.ty = -0.08; /* merges home */
+      targetR = 0.07;
     }
     /* solidifying metal gives the droplet up */
     var ingotW = clamp(clamp(this.progress, 0, 1) * 3 - 2, 0, 1);
@@ -673,7 +694,7 @@
     drop.r += (targetR - drop.r) * (1 - Math.exp(-dt * 6));
 
     /* spring with slight overshoot — arrives a beat late, like mass */
-    var stiffness = 52, damping = 8.6;
+    var stiffness = 52, damping = 9.6;
     drop.vx += ((drop.tx - drop.x) * stiffness - drop.vx * damping) * dt;
     drop.vy += ((drop.ty - drop.y) * stiffness - drop.vy * damping) * dt;
     drop.x += drop.vx * dt;
@@ -690,8 +711,8 @@
       Math.abs(this.velocity) > 0.01 ||
       Math.abs(this.progressTarget - this.progress) > 0.0006 ||
       dropSpeed > 0.03 || dropDist > 0.02 ||
-      this.ripple.amp > 0 || this.gateWeight() > 0.08 ||
-      (!this.interacted && this.introT < 2.6 && this.progressTarget < 0.15);
+      this.ripple.amp > 0 || this.gateWeight() > 0.08 || this.warmth > 0.01 ||
+      (!this.interacted && this.introT < 2.8 && this.progressTarget < 0.15);
   };
 
   Metal.prototype.draw = function (now, staticFrame) {
@@ -858,6 +879,11 @@
         inst.draw(performance.now(), true);
         return;
       }
+      inst.kick();
+    },
+    setWarmth: function (v) {
+      if (!inst || inst.destroyed || inst.reduced) return;
+      inst.warmth = clamp(Number(v) || 0, 0, 1);
       inst.kick();
     },
     poke: function (x, y) {
