@@ -1,82 +1,123 @@
 <!DOCTYPE html>
-<!-- ferro-v3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="ferro-version" content="v3">
-<title>Security — Ferro</title>
-<meta name="description" content="The Ferro security model: approval before action, records after everything. Fictional demo.">
+<title>Boundaries — Settle</title>
+<meta name="description" content="What Settle can read, what it can draft, and what it cannot do without your approval. Honest, dated certification status. No badges.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="subpage">
+<body class="page" data-field-state="bounded">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="wordmark" href="index.html" aria-label="Ferro home">FERRO</a>
-  <nav class="main-nav" id="main-nav" aria-label="Main">
+<img class="field-poster" src="assets/field-poster.webp" alt="" aria-hidden="true">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="site-head" id="site-head">
+  <a class="wordmark" href="index.html" aria-label="Settle home">settle<i aria-hidden="true">.</i></a>
+  <nav class="site-nav" aria-label="Main">
     <ul>
-      <li><a href="index.html#demo">Run</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="security.html" aria-current="page">Security</a></li>
+      <li><a href="index.html#demo">Work</a></li>
+      <li><a href="pricing.html">Price</a></li>
+      <li><a href="security.html" aria-current="page">Boundaries</a></li>
+      <li class="nav-join"><a href="waitlist.html">Join</a></li>
     </ul>
   </nav>
-  <a class="nav-waitlist" href="waitlist.html">Waitlist</a>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
 </header>
 
-<main id="main">
-  <div class="page-head"><div><h1>Approval before action. Records after everything.</h1>
-    <p class="lede">Ferro is fictional, so this page describes the security model the product would ship with, written the way it should read before anyone connects a real tool. No badges, no borrowed logos, no claims about audits that have not happened. All systems fictional; this page is static and collects nothing.</p></div><img class="ingot-cutout" src="assets/img/cast-bar.webp" alt="" width="890" height="836"></div>
-  <div class="doc page-body">
-    <section class="spec" aria-labelledby="flow-h">
-      <h2 id="flow-h">How a run moves through the boundary.</h2>
-      <ol class="flow">
-        <li><img src="assets/img/pool-still.webp" alt="" width="899" height="625" loading="lazy"><div><span class="n">Read</span><span><strong>Your tools connect read-first.</strong> Accounting, help desk, warehouse and drive are granted separately, per workspace.</span></div></li>
-        <li><img src="assets/img/sheet-still.webp" alt="" width="911" height="902" loading="lazy"><div><span class="n">Draft</span><span><strong>Ferro plans in the open.</strong> Tool calls and draft actions stay in the transcript where you can check them.</span></div></li>
-        <li><img src="assets/img/gate-still.webp" alt="" width="828" height="899" loading="lazy"><div><span class="n">Ask</span><span><strong>A named human approves at the gate.</strong> Sending, paying, deleting and publishing wait here, with exactly what will happen on the card.</span></div></li>
-        <li><img src="assets/img/cast-bar.webp" alt="" width="890" height="836" loading="lazy"><div><span class="n">Record</span><span><strong>The action runs, then the log is written.</strong> What changed, what did not, and who approved it.</span></div></li>
-      </ol>
-    </section>
-    <section class="spec" id="controls" aria-labelledby="controls-h">
-      <h2 id="controls-h">Controls, stated plainly.</h2>
-      <dl class="spec-list">
-        <div><dt>Access grants</dt><dd>Per tool, per workspace, read and write granted separately. Revoking a grant stops new runs immediately and is logged.</dd></div>
-        <div><dt>Approval boundary</dt><dd>Sending, paying, deleting, and publishing require a named human. Admins can tighten the boundary. The agent cannot loosen it, and cannot edit its own rules.</dd></div>
-        <div><dt>Run logs</dt><dd>Every run records the plan, each tool call with its arguments, each result, who approved what, and what changed. Logs export as CSV and JSON.</dd></div>
-        <div><dt>Data retention</dt><dd>Tool results are kept only as long as the run-log retention for your plan: 30 days on Starter, 12 months on Team, 7 years on Scale. Disconnecting a tool starts a 30-day export window, then deletion.</dd></div>
-        <div><dt>Failure behaviour</dt><dd>If a connected tool stops answering, Ferro retries twice, then stops without partial writes where the tool allows it, and reports exactly what did and did not change. Failed runs are not billed.</dd></div>
-        <div><dt>Training</dt><dd>Customer data is not used to train models. That sentence is short because it should be.</dd></div>
-        <div><dt>Encryption</dt><dd>TLS in transit, encryption at rest, keys managed per workspace on Scale. Specifics would be published with the real product, with the auditor named.</dd></div>
-        <div><dt>What we do not claim</dt><dd>No SOC 2 badge, no ISO logo, no penetration-test summary, because Ferro does not exist. A real version of this page would link the reports or say plainly that they are in progress.</dd></div>
-      </dl>
-    </section>
-    <section class="spec" aria-labelledby="sub-h">
-      <h2 id="sub-h">Subprocessors, in the open.</h2>
-      <p class="prose">A real Ferro would list every company that touches customer data, what it touches, and where. In this fictional version the list is illustrative: a cloud host for the run service, a model provider for inference, and an email sender for invites.</p>
-      <p class="prose"><strong>The commitment that matters:</strong> the list changes only with 30 days notice, and connecting a new tool never silently adds a new subprocessor.</p>
-      <div class="qa"><h3>What happens when a tool it depends on is down?</h3>
-        <p>It retries twice, then stops and says so, leaving your data exactly as it found it. The <a href="index.html#demo">demo</a> includes a failing sync so you can watch the behaviour.</p></div>
-      <div class="qa"><h3>How do I check a number in a report?</h3>
-        <p>Every report ships with the queries that produced it and the tool results from the run. Re-run the query in your own warehouse and the number should match. If it does not, the log shows where they diverged.</p></div>
-      <p class="prose">Reporting a problem: if this were a live product, reports would go to a monitored address — acknowledge in one business day, triage in three, credit with permission. For this demo, the honest equivalent is the repository itself. There is no server behind it.</p>
-    </section>
-  </div>
+<main class="p-main" id="main">
+  <section class="p-hero">
+    <h1>The gate is the <em>architecture.</em></h1>
+    <p class="standfirst">Nothing sends until you say so — not because a setting is switched on, but because <strong>there is no path around you</strong>. The field on this page is bounded the same way: work drifts freely inside the line, and three kinds of thing stop at it, every time.</p>
+  </section>
+
+  <section class="p-sec" aria-labelledby="edge-h">
+    <h2 class="poster" id="edge-h">What stops at the <em>edge.</em></h2>
+    <svg class="p-boundary" viewBox="0 0 1200 420" role="img"
+         aria-label="Diagram: dots drift inside a boundary line. A payment, a deletion and a message to someone new sit on the line, holding, unable to cross without approval.">
+      <rect class="edge" x="60" y="40" width="860" height="340"></rect>
+      <g fill="#A9B6FF">
+        <circle cx="180" cy="130" r="3"/><circle cx="300" cy="250" r="2.4"/>
+        <circle cx="420" cy="110" r="2.8"/><circle cx="520" cy="300" r="2.2"/>
+        <circle cx="640" cy="170" r="3"/><circle cx="740" cy="270" r="2.4"/>
+        <circle cx="250" cy="330" r="2.2"/><circle cx="800" cy="120" r="2.6"/>
+        <circle cx="470" cy="210" r="2"/><circle cx="680" cy="340" r="2"/>
+      </g>
+      <g fill="#4A5FC1">
+        <circle cx="140" cy="220" r="2"/><circle cx="360" cy="160" r="2"/>
+        <circle cx="580" cy="90" r="2"/><circle cx="760" cy="200" r="2"/>
+        <circle cx="330" cy="300" r="1.8"/><circle cx="850" cy="320" r="2"/>
+      </g>
+      <line class="gate" x1="920" y1="96" x2="920" y2="132"></line>
+      <line class="gate" x1="920" y1="192" x2="920" y2="228"></line>
+      <line class="gate" x1="920" y1="288" x2="920" y2="324"></line>
+      <g class="stop">
+        <circle cx="920" cy="114" r="5" fill="#FFB020"></circle>
+        <text x="944" y="119">a payment</text>
+        <circle cx="920" cy="210" r="5" fill="#FFB020"></circle>
+        <text x="944" y="215">a deletion</text>
+        <circle cx="920" cy="306" r="5" fill="#FFB020"></circle>
+        <text x="944" y="311">a message to someone new</text>
+      </g>
+      <text x="60" y="408">inside: reading, drafting, preparing</text>
+    </svg>
+    <div class="prose" style="margin-top:clamp(24px,4vw,40px)">
+      <p>The amber dots are holding. Holding means holding: Settle will wait a week without nagging you, and it will never act on a timer. Approve it, edit it, or scatter it — all three are one tap, and all three are recorded.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="can-h">
+    <h2 class="poster" id="can-h">Can, and <em>cannot.</em></h2>
+    <ul class="p-ledger">
+      <li><span class="when">can read</span><span class="what">Only what you connect, named one by one — your ledger, your ticket queue, the sales sheet. Disconnect one and it stops reading that minute.</span></li>
+      <li><span class="when">can draft</span><span class="what">Anything. Drafts are free, reversible, and visible to you before they are visible to anyone else.</span></li>
+      <li><span class="when">can prepare</span><span class="what">Reports, chases, refund decisions — gathered and held at the gate with the record of how each was made.</span></li>
+      <li><span class="when hold">cannot</span><span class="what">Send, spend, delete, or contact anyone new without your approval. Not a setting. Architecture.</span></li>
+      <li><span class="when hold">cannot</span><span class="what">Move money. Settle can prepare a payment for you to release; it holds no keys to your bank.</span></li>
+      <li><span class="when hold">cannot</span><span class="what">Learn from your data for anyone else. Your ledger is yours — export it or delete it whenever you like.</span></li>
+    </ul>
+  </section>
+
+  <section class="p-sec" aria-labelledby="data-h">
+    <h2 class="poster" id="data-h">Your data, in plain <em>words.</em></h2>
+    <div class="prose">
+      <p><strong>Where it lives.</strong> In the Sydney region, encrypted in transit and at rest. The run record — every action, including the ones you rejected, especially those — is kept until you delete it, because the record is the proof.</p>
+      <p><strong>How long drafts live.</strong> Working context for a job is deleted 30 days after the job settles or scatters. What remains is the record line: what arrived, what you decided, what it cost.</p>
+      <p><strong>Who else touches it.</strong> Three subprocessors, and only what each needs: our hosting provider in Sydney, which stores the record; our email sender, which delivers only messages you approved; and the model provider, which reads the draft context for a job and never receives your ledger. The named list, with what each receives, is in your workspace settings and changes are announced 30 days ahead.</p>
+      <p><strong>Certification, dated 31 December 2026.</strong> We do not hold SOC 2 today, and this page carries no badges we have not earned. Our audit period begins in March 2027. Until it reports, this page describes the controls we run now — the gate, the record, the kill switch below — not ones we plan to.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="kill-h">
+    <h2 class="poster" id="kill-h">Stop everything, <em>anytime.</em></h2>
+    <div class="prose">
+      <p>One action pauses every job, everywhere, immediately. Work in flight holds where it is; nothing sends while paused, and resuming is also yours alone. If we ever find a security problem that touches your data, we will tell you what happened, what it touched, and what we changed — within 72 hours of confirming it, in plain words, from a person.</p>
+      <p>That person is Mara Ellison, who leads security here. Write to <a href="mailto:security@settle.example">security@settle.example</a> and a human reads it. Researchers: our disclosure terms are at <a href=".well-known/security.txt">/.well-known/security.txt</a> — report in good faith and we will not come after you for it.</p>
+      <p>Questions about price are answered just as plainly on the <a href="pricing.html">price page</a>.</p>
+    </div>
+  </section>
 </main>
-<footer>
-  <a class="beam beam-footer" href="index.html" aria-label="Ferro home"><span>F</span><span>E</span><span>R</span><span>R</span><span>O</span></a>
-  <div class="footer-row">
-    <nav class="footer-links" aria-label="Footer">
-      <a href="index.html#demo">Run</a><a href="pricing.html">Pricing</a>
-      <a href="security.html">Security</a><a href="waitlist.html">Waitlist</a>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html#demo">Work</a></li>
+        <li><a href="pricing.html">Price</a></li>
+        <li><a href="security.html">Boundaries</a></li>
+        <li><a href="waitlist.html">Join</a></li>
+      </ul>
     </nav>
+    <p class="foot-note">Settle is a fictional product, built for a design lab.
+      The jobs above are specimens. © 2026 ·
+      <a href="mailto:hello@settle.example">hello@settle.example</a></p>
   </div>
-  <p class="footer-fine">Ferro is a fictional company built for a design lab. The demo, prices and supplier names are invented, and the waitlist form stores nothing on a server. The approval gate is the real subject.</p>
 </footer>
-<script src="js/stage.js"></script>
-<script src="js/chrome.js"></script>
+</div>
+<script src="js/forms.js" defer></script>
 </body>
 </html>

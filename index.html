@@ -1,257 +1,326 @@
 <!DOCTYPE html>
-<!-- ferro-v3 -->
+<!-- Settle — design-lab rebuild (pass 4). One field, five states:
+     drifting → gathering → holding → settled / scattered.
+     Every dot is a task; the amber dot is the agent holding it for you.
+     Layout/type: this file + css/style.css. Demo builder owns the inside
+     of section#demo + js/demo.js. Field builder owns js/field.js behind
+     canvas#field (window.SettleField). Pages builder owns the subpages. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="ferro-version" content="v3">
-<title>Ferro — it asks before it acts</title>
-<meta name="description" content="Ferro is a fictional AI agent that checks invoices, triages tickets, and builds reports, asking before anything leaves the building. Design-lab demo site.">
+<title>Settle — work drifts in, you decide what settles</title>
+<meta name="description" content="Settle is a fictional agent for the jobs nobody owns — late invoices, stale tickets, the Friday report. It drafts and prepares; anything that leaves the building waits for your approval.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wdth,wght@75..112.5,200..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>.site-header{background:#100f0e;border-bottom:1px solid rgba(236,231,223,.16)}body.home .site-header .wordmark{opacity:1;pointer-events:auto}</style></noscript>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="home">
+<body data-field-state="galaxy">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <a class="wordmark" href="index.html" aria-label="Ferro home">FERRO</a>
-  <nav class="main-nav" id="main-nav" aria-label="Main">
+<!-- The field. Fixed behind everything; content never depends on it.
+     Contract: window.SettleField = { setState(name, opts), burst(),
+     setHolding(bool) }; body[data-field-state] mirrors the state.
+     img.field-poster is the engine-rendered still for first paint /
+     no-WebGL; it retires once the live field is up. -->
+<img class="field-poster" src="assets/field-poster.webp" alt="" aria-hidden="true">
+<canvas id="field" aria-hidden="true"></canvas>
+
+<div class="wrap">
+<header class="site-head" id="site-head">
+  <a class="wordmark" href="index.html" aria-label="Settle home">settle<i aria-hidden="true">.</i></a>
+  <nav class="site-nav" aria-label="Main">
     <ul>
-      <li><a href="#demo">Run</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="security.html">Security</a></li>
+      <li><a href="#demo">Work</a></li>
+      <li><a href="pricing.html">Price</a></li>
+      <li><a href="security.html">Boundaries</a></li>
+      <li class="nav-join"><a href="waitlist.html">Join</a></li>
     </ul>
   </nav>
-  <a class="nav-waitlist" href="waitlist.html">Waitlist</a>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
 </header>
 
 <main id="main">
-  <!-- Act 1: one run, poured. Pool, sheet, gate, ingot. -->
-  <div class="pour" id="pour" data-beat="1">
-    <div class="pour-pin">
-      <a class="beam" href="index.html" aria-label="Ferro home"><span>F</span><span>E</span><span>R</span><span>R</span><span>O</span></a>
-      <div class="stage" id="stage" tabindex="0"
-           aria-label="A pool of liquid iron. Hand it a job below and it gathers into the shape of the work, then stops at the gate and waits for you. You can also push it with your pointer, hold to heat it, and scroll to pour one full run.">
-        <canvas id="metal" aria-hidden="true"></canvas>
-        <img class="fallback" src="assets/img/pool-still.webp" alt="" width="899" height="625">
-      </div>
-      <div class="beats">
-        <section class="beat" data-beat="1" data-active="true" aria-label="The job">
-          <img class="beat-still" src="assets/img/pool-still.webp" alt="" width="899" height="625">
-          <h1 class="beat-text">Ferro does the checks nobody has time for.</h1>
-          <p class="hand-it">Hand it <span class="job-wrap"><button class="job" type="button" data-job="invoices" aria-pressed="true">the invoices</button>,</span><br class="m-break"> <span class="job-wrap"><button class="job" type="button" data-job="tickets" aria-pressed="false">the tickets</button>,</span> or <span class="job-wrap"><button class="job" type="button" data-job="report" aria-pressed="false">the Monday report</button>.</span></p>
-          <p class="evidence"><span class="held" id="hero-evidence">INV-2291 · billed $1,140 · PO-881 covers $912 · gap <span class="ev-num">$228</span> · held</span><span class="hero-actions"><button class="hero-action hero-send" id="hero-send" type="button" hidden>send it</button><button class="hero-action" id="hero-keep" type="button" hidden>keep it held</button></span><span class="hero-status" id="hero-status" aria-live="polite"></span></p>
-        </section>
-        <section class="beat" data-beat="2" aria-label="Reading">
-          <img class="beat-still" src="assets/img/sheet-still.webp" alt="" width="911" height="902">
-          <p class="beat-text">It reads invoices, tickets and stock. It writes nothing yet.</p>
-          <p class="evidence evidence-nums"><span><span class="ev-num">14</span> invoices checked</span><span><span class="ev-num">13</span> matched</span><span class="held"><span class="ev-num ev-heat">1</span> held, unpaid</span></p>
-        </section>
-        <section class="beat" data-beat="3" aria-label="The gate">
-          <img class="beat-still" src="assets/img/gate-still.webp" alt="" width="828" height="899">
-          <p class="beat-text beat-split"><span class="gate-left">Anything leaving the building</span> <span class="gate-right">waits for a person.</span></p>
-          <p class="evidence"><span class="held">draft query to Corvid Packaging · unsent</span><span class="hero-status">waiting for you</span></p>
-        </section>
-        <section class="beat" data-beat="4" aria-label="The record">
-          <img class="beat-still" src="assets/img/cast-bar.webp" alt="" width="890" height="836">
-          <p class="beat-text">Then it cools into a record you can check.</p>
-          <p class="evidence"><span>plan · tool calls · who approved · what changed</span><a class="evidence-link" href="#demo">Run one yourself</a></p>
-        </section>
-      </div>
+
+  <!-- Arrival. The field at rest, the name at poster scale over it,
+       one job drifting in at the foot of the screen. -->
+  <section class="hero" data-field-enter="galaxy" aria-label="Settle">
+    <h1 class="hero-name" aria-label="settle"><span aria-hidden="true">s</span><span aria-hidden="true">e</span><span aria-hidden="true">t</span><span aria-hidden="true">t</span><span aria-hidden="true">l</span><span aria-hidden="true">e</span><span class="hero-dot" aria-hidden="true">.</span></h1>
+    <p class="hero-line"><span class="hl-a">Work drifts in.</span>
+      <span class="hl-b">You decide what <em>settles</em>.</span></p>
+    <div class="hero-foot">
+      <p class="hero-say">Settle is an agent for the jobs nobody owns — late
+        invoices, stale tickets, the Friday report. It drafts and prepares.
+        Anything that leaves the building waits for your approval.</p>
+      <p class="hero-go"><a class="text-link" href="#demo">See one settle <span aria-hidden="true">↓</span></a></p>
     </div>
-  </div>
+    <p class="arrival"><span class="arrival-dot" aria-hidden="true"></span><span class="mono">09:14</span>
+      invoice #1042 arrives · $1,240 · 19 days late ·
+      <span class="state state-drifting">drifting</span></p>
+  </section>
 
-  <!-- Act 2: the run ledger -->
-  <div class="doc">
-    <section class="act" id="demo" aria-labelledby="demo-h">
-      <h2 id="demo-h">Run one yourself.</h2>
-      <p class="lede">This is a scripted demo with invented companies — Corvid Packaging, Halloway Print, North Pier Freight. It passes through the states a real run passes through, including the one where it stops and asks you, and the one where a tool does not answer. Nothing leaves this page.</p>
-
-      <div class="demo-grid">
-       <div class="demo-main">
-      <p class="command"><span class="prompt" aria-hidden="true">$</span><span id="typed-cmd" data-cmd="ferro run invoice-check --approve-before-send">ferro run invoice-check --approve-before-send</span><span class="caret" aria-hidden="true"></span></p>
-
-      <div class="scenarios" role="group" aria-label="Demo scenarios">
-        <button class="scenario-row" type="button" data-scenario="invoice" aria-pressed="true">
-          <span class="s-name">Invoice check</span><span class="s-desc">Fourteen supplier invoices against purchase orders. One does not match.</span>
-        </button>
-        <button class="scenario-row" type="button" data-scenario="ticket" aria-pressed="false">
-          <span class="s-name">Inbox triage</span><span class="s-desc">Twenty-three unread tickets, sorted by your rules, replies drafted not sent.</span>
-        </button>
-        <button class="scenario-row" type="button" data-scenario="report" aria-pressed="false">
-          <span class="s-name">Monday report</span><span class="s-desc">Orders, refunds, slowest suppliers — with the queries attached.</span>
-        </button>
-        <button class="scenario-row" type="button" data-scenario="overdue" aria-pressed="false">
-          <span class="s-name">Chase what's overdue</span><span class="s-desc">Four invoices past due. Reminders drafted, one customer already paid.</span>
-        </button>
-        <button class="scenario-row" type="button" data-scenario="failure" aria-pressed="false">
-          <span class="s-name">A sync that fails</span><span class="s-desc">The warehouse system does not answer. Watch it stop cleanly.</span>
-        </button>
-      </div>
-
-      <div class="demo-controls">
-        <p class="state-line" id="demo-state" data-state="idle"><span id="demo-state-text"></span></p>
-        <button class="btn" id="demo-stop" type="button" disabled>Stop</button>
-        <button class="btn btn-primary" id="demo-run" type="button">Run it</button>
-      </div>
-
-      <div class="ledger" id="chat" aria-label="Demo run transcript">
-        <div class="msg user static-opening"><div class="who">You</div><div class="bubble">Morning. What needs my attention today?</div></div>
-        <div class="msg agent static-opening"><div class="who">Ferro</div><div class="bubble">Two things. INV-2291 does not match its purchase order — billed $1,140, covered $912, gap $228 — and the export job timed out for one workspace twice overnight. Everything else ran clean. The invoice is held, unpaid, until you say otherwise.</div></div>
-      </div>
-      <p class="sr-only" id="demo-live" aria-live="polite"></p>
-
-      <div class="composer">
-        <form class="composer-form" id="composer-form">
-          <label class="sr-only" for="composer-input">Ask Ferro something</label>
-          <input id="composer-input" type="text" placeholder="Ask for invoices, tickets or a report" autocomplete="off">
-          <button class="btn" type="submit">Send</button>
-        </form>
-      </div>
-       </div>
-       <aside class="demo-plate" aria-hidden="true">
-         <img src="assets/img/sheet-still.webp" alt="" width="911" height="902" loading="lazy">
-         <p>The sheet it reads is the job you handed it. The held row is the one that needs you.</p>
-       </aside>
-      </div>
-    </section>
-
-    <!-- Act 3: the spec sheet -->
-    <section class="spec" aria-labelledby="gate-h">
-      <h2 id="gate-h">What needs approval, and what never will.</h2>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Approval boundary table">
-        <table class="cast-table">
-          <caption>The boundary is written down, not inferred. Admins can tighten it. The agent cannot loosen it, and cannot edit its own rules.</caption>
-          <thead><tr><th scope="col">Action</th><th scope="col">Ferro may</th><th scope="col">Needs a human</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Read invoices, tickets, stock</th><td>Yes — reads any time, writes nothing</td><td>No one. Reading is free.</td></tr>
-            <tr class="gated"><th scope="row">Draft emails and replies</th><td>Yes — into drafts, unsent</td><td><span class="held-mark" aria-hidden="true"></span>To send, a named person</td></tr>
-            <tr class="gated"><th scope="row">Hold a payment</th><td>Yes — and it says why, with the numbers</td><td><span class="held-mark" aria-hidden="true"></span>To release it</td></tr>
-            <tr class="gated"><th scope="row">Pay an invoice</th><td>Never on its own</td><td><span class="held-mark" aria-hidden="true"></span>Always, on every plan</td></tr>
-            <tr class="gated"><th scope="row">Delete records</th><td>Never</td><td><span class="held-mark" aria-hidden="true"></span>Always, in the source system</td></tr>
-            <tr class="gated"><th scope="row">Change its own rules</th><td>Never</td><td><span class="held-mark" aria-hidden="true"></span>Admin only, logged</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="prose">The <a href="security.html">security page</a> states the rest of the model the same way: access grants, run logs, retention, and what Ferro does not claim.</p>
-    </section>
-
-    <section class="spec" aria-labelledby="price-h">
-      <h2 id="price-h">Priced per finished run. Failed runs are free.</h2>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Pricing table">
-        <table class="cast-table">
-          <caption>A run is one task from plan to record, however many tool calls it takes. Reading and drafting are part of the run.</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col" class="num">Runs included</th><th scope="col" class="num">Connected tools</th><th scope="col" class="num">Run logs kept</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Starter</th><td><span class="price">$0</span> / month</td><td class="num">100 a month</td><td class="num">1</td><td class="num">30 days</td></tr>
-            <tr><th scope="row">Team</th><td><span class="price">$49</span> / month, then <span class="price price-run">$0.40</span> a run</td><td class="num">1,000 a month</td><td class="num">5</td><td class="num">12 months</td></tr>
-            <tr><th scope="row">Scale</th><td><span class="price">$199</span> / month, then <span class="price price-run">$0.25</span> a run</td><td class="num">5,000 a month</td><td class="num">Unlimited</td><td class="num">7 years</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="prose">Approval gates are included on every plan; they are not an upsell. <a href="pricing.html">Full pricing</a>, including what counts as a run and what happens when you cancel.</p>
-    </section>
-
-    <section class="spec" aria-labelledby="tools-h">
-      <h2 id="tools-h">It reads the tools you already run.</h2>
-      <div class="tool-strip">
-        <figure>
-          <img src="assets/img/tool-ledger.webp" alt="" width="920" height="667" loading="lazy">
-          <figcaption><strong>Accounting, read first.</strong> Invoices, purchase orders and payment status — the checks run on read access, and payment release stays human.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/tool-tickets.webp" alt="" width="638" height="807" loading="lazy">
-          <figcaption><strong>The help desk, drafted.</strong> Tickets sorted by your rules, replies written into drafts. Sending is approval-gated.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/tool-crate.webp" alt="" width="600" height="459" loading="lazy">
-          <figcaption><strong>The warehouse, read only.</strong> Shipments, refunds and stock, with every query logged beside the report it feeds.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/tool-folder.webp" alt="" width="920" height="611" loading="lazy">
-          <figcaption><strong>Your drive, one folder.</strong> Reports and run logs land where you choose. Ferro cannot see outside it, and approvals arrive in chat with the full context attached.</figcaption>
-        </figure>
-      </div>
-      <p class="prose">Connections are read-first. Write access is granted per tool, per workspace, and revoked in one click. These are categories in a fictional demo, not partner claims.</p>
-    </section>
-
-    <section class="spec" id="join" aria-labelledby="join-h">
-      <h2 id="join-h">Batch one is small on purpose.</h2>
-      <p class="lede">Ferro onboards one workflow at a time, reviewed with your team before it runs alone — starting with the invoice check, where it earns its keep fastest. If it is a bad fit for the job you pick, we say so instead of queueing you anyway.</p>
-      <div class="join-grid"><div class="join-main">
-      <form id="waitlist-form" class="cast-form" novalidate>
-        <div class="field">
-          <label for="wl-name">Your name</label>
-          <input id="wl-name" name="name" type="text" autocomplete="name" aria-describedby="wl-name-err">
-          <p class="field-error" id="wl-name-err"></p>
-        </div>
-        <div class="field">
-          <label for="wl-email">Work email</label>
-          <input id="wl-email" name="email" type="email" autocomplete="email" aria-describedby="wl-email-err">
-          <p class="field-error" id="wl-email-err"></p>
-        </div>
-        <div class="field">
-          <label for="wl-company">Company or team</label>
-          <input id="wl-company" name="company" type="text" autocomplete="organization" aria-describedby="wl-company-err">
-          <p class="field-error" id="wl-company-err"></p>
-        </div>
-        <div class="field">
-          <label for="wl-size">Team size</label>
-          <select id="wl-size" name="size" aria-describedby="wl-size-err">
-            <option value="">Choose a size</option>
-            <option value="1-10">1 to 10 people</option>
-            <option value="11-50">11 to 50 people</option>
-            <option value="51-200">51 to 200 people</option>
-            <option value="200+">More than 200 people</option>
-          </select>
-          <p class="field-error" id="wl-size-err"></p>
-        </div>
-        <div class="field">
-          <label id="wl-job-label">First job you would hand over</label>
-          <div class="radio-row" role="radiogroup" aria-labelledby="wl-job-label">
-            <label><input type="radio" name="job" value="invoices" checked> Invoice checks</label>
-            <label><input type="radio" name="job" value="triage"> Inbox triage</label>
-            <label><input type="radio" name="job" value="reports"> Ops reporting</label>
-          </div>
-        </div>
-        <button class="btn btn-primary" type="submit">Request an invite</button>
-        <p class="form-hint">Demo form. Your details stay in this browser and are never sent anywhere.</p>
-      </form>
-      <div class="form-success" id="waitlist-success" role="status">
-        <p class="big">You are on the list, <span id="success-name">friend</span>.</p>
-        <p class="queue-line">Queue position <span class="queue-no" id="success-queue">#1,000</span></p>
-        <p>In the real product, an invite would go to <span id="success-email" class="mono">your email</span> when your batch opens. Here, nothing was sent.</p>
-        <p><button class="btn" id="waitlist-again" type="button">Add another person</button></p>
-      </div>
-      </div>
-      <aside class="join-plate" aria-hidden="true">
-        <img src="assets/img/gate-still.webp" alt="" width="828" height="899" loading="lazy">
-        <p>Batch one starts at the gate: one workflow, supervised, until the pattern is boring.</p>
-      </aside>
+  <!-- One job, told fully. A sticky catch stage: it arrives, overshoots
+       a little, and settles — then holds while you read. -->
+  <div class="catch" data-catch>
+    <section class="chapter job" data-field-enter="gathering" aria-labelledby="job-h">
+      <div class="catch-inner">
+        <h2 class="poster" id="job-h">One job, told <em>whole</em>.</h2>
+        <ol class="beats">
+          <li class="beat reveal">
+            <p class="beat-when"><span class="mono">09:14</span>
+              <span class="state state-drifting">drifting</span></p>
+            <p class="beat-what">Invoice #1042 lands: $1,240 from Hartley &amp; Co,
+              19 days late. Nobody owns it. Now Settle does.</p>
+          </li>
+          <li class="beat reveal">
+            <p class="beat-when"><span class="mono">09:15</span>
+              <span class="state state-gathering">gathering</span></p>
+            <p class="beat-what">It reads the ledger, checks for payment, and
+              drafts the chase in your voice. Four steps, in the open.</p>
+          </li>
+          <li class="beat reveal">
+            <p class="beat-when"><span class="mono">09:16</span>
+              <span class="state state-asking">asking</span></p>
+            <p class="beat-what">Half was paid on the 3rd. So it stops and asks:
+              chase the remaining $620, or wait until Friday?</p>
+          </li>
+          <li class="beat reveal">
+            <p class="beat-when"><span class="mono">09:17</span>
+              <span class="state state-holding">holding</span></p>
+            <p class="beat-what">The draft waits at the gate. It will wait a week
+              without nagging you, and it will never send on a timer.</p>
+          </li>
+        </ol>
       </div>
     </section>
   </div>
+
+  <!-- Demo builder owns everything inside section#demo + js/demo.js;
+       markup below is their drop-in (v4-plans/ai-demo-section.html). -->
+  <section class="chapter demo" id="demo" aria-labelledby="demo-h">
+  <div class="demo-inner" data-demo-root>
+    <h2 class="demo-h" id="demo-h">Give it a job. Watch it <em>hold</em>.</h2>
+    <p class="demo-specimen">A specimen, run by you. The choices are real; the invoice isn’t. Pick a job and it will gather a plan, ask about the one thing it isn’t sure of, and then stop — because nothing sends until you say so.</p>
+    <p class="demo-status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span data-demo-status>Three jobs are drifting. Pick one.</span></p>
+    <div class="demo-stage" data-demo-stage>
+      <ul class="demo-jobs">
+        <li><button class="demo-job" type="button" data-job="invoice"><span class="demo-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><span class="demo-job-title">Chase invoice #1042</span><span class="demo-job-detail">Hartley &amp; Co · $1,240 · 19 days late</span></span><span class="demo-job-arrow" aria-hidden="true">→</span></button></li>
+        <li><button class="demo-job" type="button" data-job="refund"><span class="demo-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><span class="demo-job-title">Answer the refund ticket</span><span class="demo-job-detail">Mara · order #881 · a jumper with a pulled thread · $86</span></span><span class="demo-job-arrow" aria-hidden="true">→</span></button></li>
+        <li><button class="demo-job" type="button" data-job="report"><span class="demo-cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><span class="demo-job-title">Write the Friday report</span><span class="demo-job-detail">Last week’s sales, for the team · ready before standup</span></span><span class="demo-job-arrow" aria-hidden="true">→</span></button></li>
+      </ul>
+    </div>
+    <noscript><p class="demo-specimen">The specimen needs JavaScript to run. The short version: it drafts, it holds, you decide, and only then does anything send.</p></noscript>
+  </div>
+</section>
+
+  <!-- The gate. A full viewport of stillness; the only amber on the
+       page outside the demo, because amber means holding. -->
+  <div class="catch" data-catch>
+    <section class="chapter gate" data-field-enter="holding" aria-labelledby="gate-h">
+      <div class="catch-inner gate-inner">
+        <p class="gate-mark reveal"><span class="gate-dot" aria-hidden="true"></span>
+          <span class="state state-holding">holding</span></p>
+        <h2 class="poster poster-gate" id="gate-h">
+          <span class="gl-a">Nothing sends</span>
+          <span class="gl-b">until you</span>
+          <span class="gl-c"><em>say</em> so.</span>
+        </h2>
+        <p class="gate-say reveal">Approve it, edit it, or scatter it. All three
+          are one tap, and all three are recorded. If Settle isn&rsquo;t sure, it
+          asks — asking is cheaper than apologising to a customer.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Limits, as prose. This replaces the feature grid and the badges. -->
+  <section class="chapter limits" data-field-enter="galaxy" aria-labelledby="limits-h">
+    <h2 class="poster reveal" id="limits-h">What it <em>won&rsquo;t</em> do.</h2>
+    <div class="prose prose-offset reveal">
+      <p>Settle can&rsquo;t move money, delete records, or message anyone new.
+        It can read what you connect, draft what you&rsquo;d send, and keep a
+        record of every step.</p>
+      <p>It doesn&rsquo;t learn from your data to sell to anyone else. Your
+        ledger is yours — export it or delete it whenever.</p>
+      <p>The gate isn&rsquo;t a setting you can switch off by accident.
+        It&rsquo;s the architecture.</p>
+      <p class="prose-go"><a class="text-link" href="security.html">Read the boundaries <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Proof is a log, not a quote. -->
+  <section class="chapter record" data-field-enter="settled" aria-labelledby="record-h">
+    <h2 class="poster reveal" id="record-h">Proof is a <em>log</em>.</h2>
+    <p class="standfirst reveal">A specimen week, from the record Settle keeps.
+      The names are invented; the shape is the product.</p>
+    <ol class="rec reveal">
+      <li><span class="rec-when mono">Mon 09:14</span>
+        <span class="rec-what">Invoice #1042 — chase drafted, held for you</span>
+        <span class="state state-holding">holding</span>
+        <span class="rec-amt mono">—</span></li>
+      <li><span class="rec-when mono">Mon 09:17</span>
+        <span class="rec-what">You approved the $620 chase; it sent</span>
+        <span class="state state-settled">settled</span>
+        <span class="rec-amt mono">$2</span></li>
+      <li><span class="rec-when mono">Mon 10:02</span>
+        <span class="rec-what">Ticket #881 — refund drafted, you edited the tone</span>
+        <span class="state state-settled">settled</span>
+        <span class="rec-amt mono">$2</span></li>
+      <li><span class="rec-when mono">Tue 08:40</span>
+        <span class="rec-what">Sales figures gathered for Friday&rsquo;s report</span>
+        <span class="state state-settled">settled</span>
+        <span class="rec-amt mono">$2</span></li>
+      <li><span class="rec-when mono">Tue 11:26</span>
+        <span class="rec-what">Invoice #1047 — they paid on the 3rd, so it asked first</span>
+        <span class="state state-asking">asking</span>
+        <span class="rec-amt mono">free</span></li>
+      <li><span class="rec-when mono">Wed 09:03</span>
+        <span class="rec-what">Ticket #902 — a duplicate; you scattered it</span>
+        <span class="state state-scattered">scattered</span>
+        <span class="rec-amt mono">free</span></li>
+      <li><span class="rec-when mono">Wed 14:51</span>
+        <span class="rec-what">Invoice #1051 — chase approved as drafted</span>
+        <span class="state state-settled">settled</span>
+        <span class="rec-amt mono">$2</span></li>
+      <li><span class="rec-when mono">Thu 09:12</span>
+        <span class="rec-what">Report held at the monthly cap you set</span>
+        <span class="state state-holding">holding</span>
+        <span class="rec-amt mono">—</span></li>
+    </ol>
+    <p class="record-note reveal">Every action is in the record, including the
+      ones you rejected. Especially those.</p>
+  </section>
+
+  <!-- Price, in one breath. -->
+  <section class="chapter price" data-field-enter="settled" aria-labelledby="price-h">
+    <p class="price-figure reveal" aria-hidden="true">$2</p>
+    <div class="price-say">
+      <h2 class="poster reveal" id="price-h">when a job <em>settles</em>.</h2>
+      <p class="prose reveal">A job you scatter costs nothing. A job it gets
+        wrong costs nothing. Chasing a $1,240 invoice for nineteen days is
+        one job, not nineteen.</p>
+      <p class="prose-go reveal"><a class="text-link" href="pricing.html">How counting works <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Join. The one bone inversion on the page. -->
+  <section class="join" data-field-enter="galaxy" aria-labelledby="join-h">
+    <h2 class="poster poster-join reveal" id="join-h">Join the <em>field</em>.</h2>
+    <div class="join-row">
+      <p class="join-say reveal">We&rsquo;re letting teams in a few at a time,
+        because each one gets set up by a person. One email when your place
+        opens. Nothing before that.</p>
+      <p class="reveal"><a class="btn btn-ink" href="waitlist.html">Join the field</a></p>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <a class="beam beam-footer" href="index.html" aria-label="Ferro home"><span>F</span><span>E</span><span>R</span><span>R</span><span>O</span></a>
-  <div class="footer-row">
-    <nav class="footer-links" aria-label="Footer">
-      <a href="#demo">Run</a><a href="pricing.html">Pricing</a>
-      <a href="security.html">Security</a><a href="waitlist.html">Waitlist</a>
+<footer class="site-foot">
+  <p class="foot-name" aria-hidden="true"><span>s</span><span>e</span><span>t</span><span>t</span><span>l</span><span>e</span><span class="hero-dot">.</span></p>
+  <div class="foot-row">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#demo">Work</a></li>
+        <li><a href="pricing.html">Price</a></li>
+        <li><a href="security.html">Boundaries</a></li>
+        <li><a href="waitlist.html">Join</a></li>
+      </ul>
     </nav>
+    <p class="foot-note">Settle is a fictional product, built for a design lab.
+      The jobs above are specimens. © <span id="year">2026</span></p>
   </div>
-  <p class="footer-fine">Ferro is a fictional company built for a design lab. The demo, prices and supplier names are invented, and the waitlist form stores nothing on a server. The approval gate is the real subject.</p>
 </footer>
+</div>
 
-<script src="js/metal.js"></script>
-<script src="js/demo.js"></script>
-<script src="js/stage.js"></script>
-<script src="js/chrome.js"></script>
+<script>
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Header: discreet at rest, solid once the page moves under it. */
+  var head = document.getElementById('site-head');
+  function onScrollHead() {
+    head.classList.toggle('is-solid', window.scrollY > 24);
+  }
+  onScrollHead();
+  window.addEventListener('scroll', onScrollHead, { passive: true });
+
+  /* Field states: sections carry data-field-enter; the field engine
+     observes them (contract: v4-plans/ai-field-contract.md). The demo
+     drives its own states, so section#demo has no data-field-enter. */
+
+  /* Reveals: lines rise once, then stay. Reduced motion: already there. */
+  var revealIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    if (reduced) el.classList.add('in'); else revealIO.observe(el);
+  });
+
+  /* Rubber-band catch: each stage arrives slightly low and small,
+     overshoots a touch as it catches, then settles and sticks.
+     Transform/opacity only; the sticky inner does the holding. */
+  var catches = Array.prototype.slice.call(document.querySelectorAll('[data-catch]'));
+  function easeOutBack(t) {
+    var c = 1.70158, u = t - 1;
+    return 1 + (c + 1) * u * u * u + c * u * u;
+  }
+  function catchFrame() {
+    var vh = window.innerHeight;
+    catches.forEach(function (wrap) {
+      var inner = wrap.querySelector('.catch-inner');
+      if (!inner) return;
+      var r = wrap.getBoundingClientRect();
+      var travel = Math.max(r.height - vh, 1);
+      var p = Math.min(Math.max(-r.top / travel, 0), 1);
+      var e = easeOutBack(Math.min(p / 0.38, 1));
+      var y = (1 - e) * 56;
+      var s = 0.972 + 0.028 * e;
+      inner.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+    });
+  }
+  if (!reduced && catches.length && window.matchMedia('(min-width: 760px)').matches) {
+    var ticking = false;
+    var request = function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function () { catchFrame(); ticking = false; });
+      }
+    };
+    catchFrame();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+  }
+
+  /* The hero name has mass: letters gain weight as the cursor nears.
+     Variable-axis only, transition-lerped, never under reduced motion. */
+  var letters = document.querySelectorAll('.hero-name span');
+  if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', function (ev) {
+      letters.forEach(function (sp) {
+        var r = sp.getBoundingClientRect();
+        var d = Math.abs(ev.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        var w = Math.round(800 - Math.min(d * 1.6, 1) * 190);
+        sp.style.fontVariationSettings = "'wght' " + w + ", 'wdth' 96, 'opsz' 96";
+      });
+    });
+    hero.addEventListener('pointerleave', function () {
+      letters.forEach(function (sp) { sp.style.fontVariationSettings = ''; });
+    });
+  }
+
+})();
+</script>
+<script type="module" src="js/field.js"></script>
+<script defer src="js/demo.js"></script>
 </body>
 </html>

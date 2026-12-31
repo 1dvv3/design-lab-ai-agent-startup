@@ -1,88 +1,122 @@
 <!DOCTYPE html>
-<!-- ferro-v3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="ferro-version" content="v3">
-<title>Pricing — Ferro</title>
-<meta name="description" content="Ferro pricing per finished run, with failed runs free. Fictional demo pricing.">
+<title>Price — Settle</title>
+<meta name="description" content="Settle costs $2 per settled job. Scattered jobs, wrong jobs, questions and drafts cost nothing. Set your own monthly ceiling.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="subpage">
+<body class="page" data-field-state="counting">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="wordmark" href="index.html" aria-label="Ferro home">FERRO</a>
-  <nav class="main-nav" id="main-nav" aria-label="Main">
+<img class="field-poster" src="assets/field-poster.webp" alt="" aria-hidden="true">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="site-head" id="site-head">
+  <a class="wordmark" href="index.html" aria-label="Settle home">settle<i aria-hidden="true">.</i></a>
+  <nav class="site-nav" aria-label="Main">
     <ul>
-      <li><a href="index.html#demo">Run</a></li>
-      <li><a href="pricing.html" aria-current="page">Pricing</a></li>
-      <li><a href="security.html">Security</a></li>
+      <li><a href="index.html#demo">Work</a></li>
+      <li><a href="pricing.html" aria-current="page">Price</a></li>
+      <li><a href="security.html">Boundaries</a></li>
+      <li class="nav-join"><a href="waitlist.html">Join</a></li>
     </ul>
   </nav>
-  <a class="nav-waitlist" href="waitlist.html">Waitlist</a>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
 </header>
 
-<main id="main">
-  <div class="page-head"><div><h1>Priced per finished run. Failed runs are free.</h1>
-    <p class="lede">A run is one task from plan to record: an invoice check, a triage pass, a report. Reading and drafting are part of the run. If Ferro stops because a tool is down, that run costs nothing — the sync that fails in the demo would not appear on a bill.</p></div><img class="ingot-cutout" src="assets/img/cast-bar.webp" alt="" width="890" height="836"></div>
-  <div class="doc page-body">
-    <section class="spec" aria-labelledby="plans-h">
-      <h2 id="plans-h" class="sr-only">Plans</h2>
-      <div class="billing" role="group" aria-label="Billing period">
-        <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-        <button type="button" data-billing="annual" aria-pressed="false">Annual, two months free</button>
+<main class="p-main" id="main">
+  <section class="p-hero">
+    <h1>Two dollars, when it <em>settles.</em></h1>
+    <p class="standfirst">One settled job is <strong>$2</strong>, however many steps it took. Chasing a $1,240 invoice for nineteen days is one job, not nineteen. If nothing settles in a month, the month costs nothing.</p>
+  </section>
+
+  <section class="p-sec" aria-labelledby="count-h">
+    <h2 class="poster" id="count-h">Count a <em>month.</em></h2>
+    <div class="p-count">
+      <div>
+        <label for="jobs">Jobs that settle in a month</label>
+        <p class="hint">Drag it to the size of your team’s loose ends. The settled layer along the bottom of the field counts with you — one dot, one job.</p>
+        <input class="p-slider" type="range" id="jobs" min="0" max="3000" step="10" value="120" aria-describedby="r-total">
+        <div class="p-caprow">
+          <label for="cap">Your monthly ceiling</label>
+          <span class="p-cap">$<input type="number" id="cap" min="0" step="10" value="400" inputmode="numeric"></span>
+        </div>
+        <p class="hint" style="margin-top:14px">You set the ceiling, not us. At the ceiling Settle holds everything and asks — it never quietly spends past a number you chose. Jobs holding at the ceiling are shown in amber, and they cost nothing until you say so.</p>
       </div>
-      <p class="billing-note">Annual is two months free, stated as a price rather than a badge: Team saves $98 a year, Scale saves $398.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Plans table">
-      <table class="cast-table">
-        <caption>Approval gates are included on every plan. They are the product, not an upsell.</caption>
-        <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col" class="num">Runs</th><th scope="col" class="num">Tools</th><th scope="col" class="num">Logs kept</th><th scope="col">Support</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Starter<br><span class="plan-note">One job, tested properly.</span></th>
-            <td><span class="price" data-monthly="$0" data-annual="$0">$0</span> / month<br><span data-note-monthly="Waitlist batch one. Card not required." data-note-annual="Waitlist batch one. Card not required.">Waitlist batch one. Card not required.</span></td>
-            <td class="num">100 a month</td><td class="num">1</td><td class="num">30 days</td><td>Community</td></tr>
-          <tr><th scope="row">Team<br><span class="plan-note">Checks, triage and reports, weekly.</span></th>
-            <td><span class="price" data-monthly="$49" data-annual="$41">$49</span> / month<br><span data-note-monthly="Plus $0.40 per run past 1,000. Cancel any time." data-note-annual="Billed $490 a year. Plus $0.40 per run past 1,000.">Plus $0.40 per run past 1,000. Cancel any time.</span></td>
-            <td class="num">1,000 a month included</td><td class="num">5</td><td class="num">12 months</td><td>Email, next business day</td></tr>
-          <tr><th scope="row">Scale<br><span class="plan-note">Audit needs, custom approval rules.</span></th>
-            <td><span class="price" data-monthly="$199" data-annual="$166">$199</span> / month<br><span data-note-monthly="Plus $0.25 per run past 5,000. Cancel any time." data-note-annual="Billed $1,990 a year. Plus $0.25 per run past 5,000.">Plus $0.25 per run past 5,000. Cancel any time.</span></td>
-            <td class="num">5,000 a month included</td><td class="num">Unlimited</td><td class="num">7 years</td><td>Named contact</td></tr>
-        </tbody>
-      </table></div>
-      <p class="prose">Scheduled runs and chat approvals start on Team. Custom policies and SSO start on Scale. <a href="waitlist.html">Request access</a> — batch one is small, and Starter is where it begins.</p>
-    </section>
-    <section class="spec" aria-labelledby="counts-h">
-      <h2 id="counts-h">What counts, in plain terms.</h2>
-      <dl class="spec-list">
-        <div><dt>What is a run?</dt><dd>One task from plan to record, however many tool calls it takes. A weekly invoice check across fourteen invoices is one run, not fourteen.</dd></div>
-        <div><dt>Failed runs</dt><dd>Free on every plan. If a connected tool is down and Ferro stops, you are not billed, and the log says exactly what did and did not change.</dd></div>
-        <div><dt>Data export</dt><dd>Run logs as CSV on Starter, CSV and JSON on Team, full scheduled export on Scale.</dd></div>
-        <div><dt>Cancellation</dt><dd>Any time. Tools disconnect immediately and logs stay exportable for 30 days.</dd></div>
-      </dl>
-      <div class="qa"><h3>Can Ferro pay an invoice by itself?</h3>
-        <p>No, on any plan, at any price. Payment release always needs a named human, and the agent cannot change that rule. Ferro can hold a payment and explain why. Releasing it is your click.</p></div>
-      <div class="qa"><h3>Are these prices real?</h3>
-        <p>No. Ferro is fictional and the prices are invented. The shape is the point: charge for finished work, publish the overage rate beside the price, and make failure free.</p></div>
-    </section>
-  </div>
+      <div class="p-readout" aria-live="polite">
+        <div><span class="k">settled jobs</span><span class="v" id="r-jobs">120</span></div>
+        <div><span class="k">charged</span><span class="v" id="r-settled">120 settled · $240</span></div>
+        <div><span class="k">holding</span><span class="v hold" id="r-holding">none — under your ceiling</span></div>
+        <div class="total"><span class="k">total</span><span class="v" id="r-total">$240 a month</span></div>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:clamp(32px,5vw,56px)">
+      <p>Past 2,000 settled jobs a month the price drops to <strong>$1.50 a job</strong>, automatically. You’ll know before it matters, because the record shows every job and what it cost. There are no seats to buy and no tier to grow into — a team of three and a team of thirty pay the same two dollars.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="charged-h">
+    <h2 class="poster" id="charged-h">What the two dollars <em>means.</em></h2>
+    <div class="p-defs">
+      <div>
+        <h3>Charged</h3>
+        <ul>
+          <li><strong>A job you approved and it completed.</strong> One job, one charge, however many steps, drafts or reminders it took.</li>
+          <li><strong>The Friday report, once it’s sent.</strong> Gathering the week’s numbers is part of the job, not a second one.</li>
+          <li><strong>A chase that ends in payment.</strong> Settled is settled, whether it took one email or four.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Never charged</h3>
+        <ul>
+          <li><strong>Jobs you scatter.</strong> Reject a draft and it costs nothing. It won’t try again unless you ask.</li>
+          <li><strong>Jobs it gets wrong.</strong> If Settle misreads an invoice or drafts the wrong chase, that job is free and the record says why.</li>
+          <li><strong>Questions it asks you.</strong> Asking is cheaper than apologising to a customer, so asking is free.</li>
+          <li><strong>Drafts you edit, months where nothing settles,</strong> and jobs holding at your ceiling. All $0.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="specimen-h">
+    <h2 class="poster" id="specimen-h">A specimen month, from the <em>record.</em></h2>
+    <ul class="p-ledger">
+      <li><span class="when">03 Mar</span><span class="what">Invoice #1042 chased, approved, paid in full</span><span class="amt">settled · $2</span></li>
+      <li><span class="when">05 Mar</span><span class="what">Refund ticket drafted, you scattered it</span><span class="amt free">scattered · $0</span></li>
+      <li><span class="when">07 Mar</span><span class="what">Friday report gathered, approved, sent</span><span class="amt">settled · $2</span></li>
+      <li><span class="when">11 Mar</span><span class="what">Invoice total unreadable — stopped and asked</span><span class="amt free">asked · $0</span></li>
+      <li><span class="when">14 Mar</span><span class="what">Invoice #1057 chased after your edit, paid</span><span class="amt">settled · $2</span></li>
+      <li><span class="when">21 Mar</span><span class="what">Ceiling reached — 6 jobs holding for your word</span><span class="amt hold">holding · $0</span></li>
+      <li><span class="when">31 Mar</span><span class="what">March, in full: 118 settled, 9 scattered, 4 questions</span><span class="amt">$236</span></li>
+    </ul>
+    <div class="prose" style="margin-top:clamp(28px,4vw,44px)">
+      <p>That record is the invoice. Every charge points at a job you approved, and every job you rejected is in there too, at $0. If a line ever surprises you, the job behind it is one tap away — and if we got it wrong, the line comes off.</p>
+      <p>When you’re ready, <a href="waitlist.html">join the field</a> and we’ll set up your first job with you.</p>
+    </div>
+  </section>
 </main>
-<footer>
-  <a class="beam beam-footer" href="index.html" aria-label="Ferro home"><span>F</span><span>E</span><span>R</span><span>R</span><span>O</span></a>
-  <div class="footer-row">
-    <nav class="footer-links" aria-label="Footer">
-      <a href="index.html#demo">Run</a><a href="pricing.html">Pricing</a>
-      <a href="security.html">Security</a><a href="waitlist.html">Waitlist</a>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html#demo">Work</a></li>
+        <li><a href="pricing.html">Price</a></li>
+        <li><a href="security.html">Boundaries</a></li>
+        <li><a href="waitlist.html">Join</a></li>
+      </ul>
     </nav>
+    <p class="foot-note">Settle is a fictional product, built for a design lab.
+      The jobs above are specimens. © 2026 ·
+      <a href="mailto:hello@settle.example">hello@settle.example</a></p>
   </div>
-  <p class="footer-fine">Ferro is a fictional company built for a design lab. The demo, prices and supplier names are invented, and the waitlist form stores nothing on a server. The approval gate is the real subject.</p>
 </footer>
-<script src="js/stage.js"></script>
-<script src="js/chrome.js"></script>
+</div>
+<script src="js/forms.js" defer></script>
 </body>
 </html>
