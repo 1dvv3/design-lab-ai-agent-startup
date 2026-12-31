@@ -5,15 +5,16 @@ colors:
   ground: "#100f0e"
   sheet: "#171514"
   ink: "#ece7df"
-  muted: "rgba(236,231,223,.68)"
-  faint: "rgba(236,231,223,.52)"
+  muted: "rgba(236,231,223,.74)"
+  faint: "rgba(236,231,223,.64)"
   line: "rgba(236,231,223,.16)"
   line-strong: "rgba(236,231,223,.34)"
   heat: "#ff5a1f"
   bad: "#ff7a72"
 typography:
-  beat: { family: "Archivo variable", size: "clamp(1.75rem, 4.5vw, 3.5rem)", weight: 620, width: "112%", lineHeight: 1.05, tracking: "-0.02em" }
-  section: { family: "Archivo variable", size: "clamp(1.9rem, 3.6vw, 2.9rem)", weight: 650, width: "112%", lineHeight: 1.08, tracking: "-0.02em" }
+  beam: { family: "Archivo variable", size: "clamp(3.4rem, 8.6vw, 8rem)", weight: 800, width: "125%", lineHeight: 0.82, note: "FERRO justified gutter to gutter, collapses into chrome on pour" }
+  beat: { family: "Archivo variable", size: "clamp(2.6rem, 6.4vw, 5.9rem)", weight: 650, width: "112-125% (--beat-wdth)", lineHeight: 1.0, tracking: "-0.03em" }
+  section: { family: "Archivo variable", size: "clamp(2.2rem, 4.6vw, 3.8rem)", weight: 650, width: "118%", lineHeight: 1.02, tracking: "-0.02em" }
   body: { family: "Archivo variable", size: "1.0625rem", weight: 400, lineHeight: 1.6 }
   small: { family: "Archivo variable", size: "0.875rem", weight: 400, lineHeight: 1.6 }
   mono: { family: "IBM Plex Mono", size: "0.875rem", weight: 400, lineHeight: 1.6 }
@@ -21,10 +22,10 @@ rounded: { everything-dom: "0" }
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
 components:
   button-primary: { background: "{colors.heat}", color: "#160a04", radius: "0", minHeight: "48px" }
-  approval: { background: "{colors.sheet}", border: "1px line-strong", heatEdge: "3px heat left, only while waiting" }
+  approval: { background: "{colors.sheet}", border: "1px line-strong", note: "full cast plate, heat only in held square + primary; no side-stripes anywhere" }
 ---
 
-# Ferro design notes (v2 — Cast Iron)
+# Ferro design notes (v3 — Cast Iron, evolved)
 
 ## Overview
 

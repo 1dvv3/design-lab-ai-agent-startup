@@ -1,8 +1,10 @@
 <!DOCTYPE html>
+<!-- ferro-v3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ferro-version" content="v3">
 <title>Ferro — it asks before it acts</title>
 <meta name="description" content="Ferro is a fictional AI agent that checks invoices, triages tickets, and builds reports, asking before anything leaves the building. Design-lab demo site.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -10,8 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.site-header{background:#100f0e;border-bottom:1px solid rgba(236,231,223,.16)}body.home .site-header .wordmark{opacity:1;pointer-events:auto}</style></noscript>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -31,39 +34,33 @@
   <!-- Act 1: one run, poured. Pool, sheet, gate, ingot. -->
   <div class="pour" id="pour" data-beat="1">
     <div class="pour-pin">
+      <a class="beam" href="index.html" aria-label="Ferro home"><span>F</span><span>E</span><span>R</span><span>R</span><span>O</span></a>
       <div class="stage" id="stage" tabindex="0"
            aria-label="A pool of liquid iron. Hand it a job below and it gathers into the shape of the work, then stops at the gate and waits for you. You can also push it with your pointer, hold to heat it, and scroll to pour one full run.">
         <canvas id="metal" aria-hidden="true"></canvas>
-        <svg class="fallback" viewBox="0 0 460 300" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#6f675d"/><stop offset=".38" stop-color="#57504a"/>
-              <stop offset=".72" stop-color="#332f2b"/><stop offset="1" stop-color="#1c1a18"/>
-            </linearGradient>
-          </defs>
-          <path d="M70 78 L390 78 L424 232 L36 232 Z" fill="url(#iron)"/>
-          <path d="M70 78 L390 78 L398 112 L62 112 Z" fill="#a79d8f" opacity=".32"/>
-          <path d="M36 232 L424 232 L424 240 L36 240 Z" fill="#ff5a1f" opacity=".8"/>
-          <path d="M196 118 h72 v20 h-46 v18 h34 v20 h-34 v34 h-26 Z" fill="#141210" opacity=".82"/>
-        </svg>
+        <img class="fallback" src="assets/img/pool-still.webp" alt="" width="899" height="625">
       </div>
       <div class="beats">
         <section class="beat" data-beat="1" data-active="true" aria-label="The job">
+          <img class="beat-still" src="assets/img/pool-still.webp" alt="" width="899" height="625">
           <h1 class="beat-text">Ferro does the checks nobody has time for.</h1>
-          <p class="hand-it">Hand it <span class="job-wrap"><button class="job" type="button" data-job="invoices" aria-pressed="true">the invoices</button>,</span> <span class="job-wrap"><button class="job" type="button" data-job="tickets" aria-pressed="false">the tickets</button>,</span> or <span class="job-wrap"><button class="job" type="button" data-job="report" aria-pressed="false">the Monday report</button>.</span></p>
-          <p class="evidence"><span class="held" id="hero-evidence">INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held</span><span class="hero-status" id="hero-status" aria-live="polite"></span></p>
+          <p class="hand-it">Hand it <span class="job-wrap"><button class="job" type="button" data-job="invoices" aria-pressed="true">the invoices</button>,</span><br class="m-break"> <span class="job-wrap"><button class="job" type="button" data-job="tickets" aria-pressed="false">the tickets</button>,</span> or <span class="job-wrap"><button class="job" type="button" data-job="report" aria-pressed="false">the Monday report</button>.</span></p>
+          <p class="evidence"><span class="held" id="hero-evidence">INV-2291 · billed $1,140 · PO-881 covers $912 · gap <span class="ev-num">$228</span> · held</span><span class="hero-actions"><button class="hero-action hero-send" id="hero-send" type="button" hidden>send it</button><button class="hero-action" id="hero-keep" type="button" hidden>keep it held</button></span><span class="hero-status" id="hero-status" aria-live="polite"></span></p>
         </section>
         <section class="beat" data-beat="2" aria-label="Reading">
+          <img class="beat-still" src="assets/img/sheet-still.webp" alt="" width="911" height="902">
           <p class="beat-text">It reads invoices, tickets and stock. It writes nothing yet.</p>
-          <p class="evidence"><span>14 invoices checked</span><span>13 matched</span><span>1 held, unpaid</span></p>
+          <p class="evidence evidence-nums"><span><span class="ev-num">14</span> invoices checked</span><span><span class="ev-num">13</span> matched</span><span class="held"><span class="ev-num ev-heat">1</span> held, unpaid</span></p>
         </section>
         <section class="beat" data-beat="3" aria-label="The gate">
-          <p class="beat-text">Anything leaving the building waits for a person.</p>
-          <p class="evidence"><span class="held">draft query to Corvid Packaging · unsent · waiting for you</span></p>
+          <img class="beat-still" src="assets/img/gate-still.webp" alt="" width="828" height="899">
+          <p class="beat-text beat-split"><span class="gate-left">Anything leaving the building</span> <span class="gate-right">waits for a person.</span></p>
+          <p class="evidence"><span class="held">draft query to Corvid Packaging · unsent</span><span class="hero-status">waiting for you</span></p>
         </section>
         <section class="beat" data-beat="4" aria-label="The record">
+          <img class="beat-still" src="assets/img/cast-bar.webp" alt="" width="890" height="836">
           <p class="beat-text">Then it cools into a record you can check.</p>
-          <p class="evidence"><span>plan · tool calls · who approved · what changed</span><a href="#demo">Run one yourself</a></p>
+          <p class="evidence"><span>plan · tool calls · who approved · what changed</span><a class="evidence-link" href="#demo">Run one yourself</a></p>
         </section>
       </div>
     </div>
@@ -73,8 +70,10 @@
   <div class="doc">
     <section class="act" id="demo" aria-labelledby="demo-h">
       <h2 id="demo-h">Run one yourself.</h2>
-      <p class="lede">This is a scripted demo with invented companies. It passes through the states a real run passes through, including the one where it stops and asks you, and the one where a tool does not answer.</p>
+      <p class="lede">This is a scripted demo with invented companies — Corvid Packaging, Halloway Print, North Pier Freight. It passes through the states a real run passes through, including the one where it stops and asks you, and the one where a tool does not answer. Nothing leaves this page.</p>
 
+      <div class="demo-grid">
+       <div class="demo-main">
       <p class="command"><span class="prompt" aria-hidden="true">$</span><span id="typed-cmd" data-cmd="ferro run invoice-check --approve-before-send">ferro run invoice-check --approve-before-send</span><span class="caret" aria-hidden="true"></span></p>
 
       <div class="scenarios" role="group" aria-label="Demo scenarios">
@@ -96,7 +95,7 @@
       </div>
 
       <div class="demo-controls">
-        <p class="state-line" id="demo-state" data-state="idle"><span id="demo-state-text">Idle</span></p>
+        <p class="state-line" id="demo-state" data-state="idle"><span id="demo-state-text"></span></p>
         <button class="btn" id="demo-stop" type="button" disabled>Stop</button>
         <button class="btn btn-primary" id="demo-run" type="button">Run it</button>
       </div>
@@ -110,10 +109,15 @@
       <div class="composer">
         <form class="composer-form" id="composer-form">
           <label class="sr-only" for="composer-input">Ask Ferro something</label>
-          <input id="composer-input" type="text" placeholder="Ask for invoices, tickets, a report, overdue chases, or a sync" autocomplete="off">
+          <input id="composer-input" type="text" placeholder="Ask for invoices, tickets or a report" autocomplete="off">
           <button class="btn" type="submit">Send</button>
         </form>
-        <p class="demo-note">Front-end simulation. No data leaves this page, and Corvid Packaging, Halloway Print and North Pier Freight are invented.</p>
+      </div>
+       </div>
+       <aside class="demo-plate" aria-hidden="true">
+         <img src="assets/img/sheet-still.webp" alt="" width="911" height="902" loading="lazy">
+         <p>The sheet it reads is the job you handed it. The held row is the one that needs you.</p>
+       </aside>
       </div>
     </section>
 
@@ -121,16 +125,16 @@
     <section class="spec" aria-labelledby="gate-h">
       <h2 id="gate-h">What needs approval, and what never will.</h2>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Approval boundary table">
-        <table>
+        <table class="cast-table">
           <caption>The boundary is written down, not inferred. Admins can tighten it. The agent cannot loosen it, and cannot edit its own rules.</caption>
           <thead><tr><th scope="col">Action</th><th scope="col">Ferro may</th><th scope="col">Needs a human</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Read invoices, tickets, stock</th><td>Yes, any time</td><td>No</td></tr>
-            <tr><th scope="row">Draft emails and replies</th><td>Yes, into drafts</td><td>To send</td></tr>
-            <tr><th scope="row">Hold a payment</th><td>Yes, and say why</td><td>To release it</td></tr>
-            <tr><th scope="row">Pay an invoice</th><td>Never on its own</td><td>Always</td></tr>
-            <tr><th scope="row">Delete records</th><td>Never</td><td>Always, in the source system</td></tr>
-            <tr><th scope="row">Change its own rules</th><td>Never</td><td>Admin only</td></tr>
+            <tr><th scope="row">Read invoices, tickets, stock</th><td>Yes — reads any time, writes nothing</td><td>No one. Reading is free.</td></tr>
+            <tr class="gated"><th scope="row">Draft emails and replies</th><td>Yes — into drafts, unsent</td><td><span class="held-mark" aria-hidden="true"></span>To send, a named person</td></tr>
+            <tr class="gated"><th scope="row">Hold a payment</th><td>Yes — and it says why, with the numbers</td><td><span class="held-mark" aria-hidden="true"></span>To release it</td></tr>
+            <tr class="gated"><th scope="row">Pay an invoice</th><td>Never on its own</td><td><span class="held-mark" aria-hidden="true"></span>Always, on every plan</td></tr>
+            <tr class="gated"><th scope="row">Delete records</th><td>Never</td><td><span class="held-mark" aria-hidden="true"></span>Always, in the source system</td></tr>
+            <tr class="gated"><th scope="row">Change its own rules</th><td>Never</td><td><span class="held-mark" aria-hidden="true"></span>Admin only, logged</td></tr>
           </tbody>
         </table>
       </div>
@@ -140,13 +144,13 @@
     <section class="spec" aria-labelledby="price-h">
       <h2 id="price-h">Priced per finished run. Failed runs are free.</h2>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Pricing table">
-        <table>
+        <table class="cast-table">
           <caption>A run is one task from plan to record, however many tool calls it takes. Reading and drafting are part of the run.</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Runs included</th><th scope="col">Connected tools</th><th scope="col">Run logs kept</th></tr></thead>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col" class="num">Runs included</th><th scope="col" class="num">Connected tools</th><th scope="col" class="num">Run logs kept</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Starter</th><td><span class="price">$0</span> / month</td><td>100 a month</td><td>1</td><td>30 days</td></tr>
-            <tr><th scope="row">Team</th><td><span class="price">$49</span> / month, then <span class="price">$0.40</span> a run</td><td>1,000 a month</td><td>5</td><td>12 months</td></tr>
-            <tr><th scope="row">Scale</th><td><span class="price">$199</span> / month, then <span class="price">$0.25</span> a run</td><td>5,000 a month</td><td>Unlimited</td><td>7 years</td></tr>
+            <tr><th scope="row">Starter</th><td><span class="price">$0</span> / month</td><td class="num">100 a month</td><td class="num">1</td><td class="num">30 days</td></tr>
+            <tr><th scope="row">Team</th><td><span class="price">$49</span> / month, then <span class="price price-run">$0.40</span> a run</td><td class="num">1,000 a month</td><td class="num">5</td><td class="num">12 months</td></tr>
+            <tr><th scope="row">Scale</th><td><span class="price">$199</span> / month, then <span class="price price-run">$0.25</span> a run</td><td class="num">5,000 a month</td><td class="num">Unlimited</td><td class="num">7 years</td></tr>
           </tbody>
         </table>
       </div>
@@ -155,14 +159,32 @@
 
     <section class="spec" aria-labelledby="tools-h">
       <h2 id="tools-h">It reads the tools you already run.</h2>
-      <p class="prose">Accounting for invoices, purchase orders and payment status — read access covers the checks, payment release stays human. The help desk for tickets and draft replies; sending is approval-gated. The warehouse for shipments, refunds and stock, read only, with every query logged beside the report it feeds. Reports and run logs land in a drive folder you choose, and Ferro cannot see outside it. Approvals arrive in chat, where your team already talks, with the full context attached.</p>
+      <div class="tool-strip">
+        <figure>
+          <img src="assets/img/tool-ledger.webp" alt="" width="920" height="667" loading="lazy">
+          <figcaption><strong>Accounting, read first.</strong> Invoices, purchase orders and payment status — the checks run on read access, and payment release stays human.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/tool-tickets.webp" alt="" width="638" height="807" loading="lazy">
+          <figcaption><strong>The help desk, drafted.</strong> Tickets sorted by your rules, replies written into drafts. Sending is approval-gated.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/tool-crate.webp" alt="" width="600" height="459" loading="lazy">
+          <figcaption><strong>The warehouse, read only.</strong> Shipments, refunds and stock, with every query logged beside the report it feeds.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/tool-folder.webp" alt="" width="920" height="611" loading="lazy">
+          <figcaption><strong>Your drive, one folder.</strong> Reports and run logs land where you choose. Ferro cannot see outside it, and approvals arrive in chat with the full context attached.</figcaption>
+        </figure>
+      </div>
       <p class="prose">Connections are read-first. Write access is granted per tool, per workspace, and revoked in one click. These are categories in a fictional demo, not partner claims.</p>
     </section>
 
     <section class="spec" id="join" aria-labelledby="join-h">
       <h2 id="join-h">Batch one is small on purpose.</h2>
       <p class="lede">Ferro onboards one workflow at a time, reviewed with your team before it runs alone — starting with the invoice check, where it earns its keep fastest. If it is a bad fit for the job you pick, we say so instead of queueing you anyway.</p>
-      <form id="waitlist-form" novalidate>
+      <div class="join-grid"><div class="join-main">
+      <form id="waitlist-form" class="cast-form" novalidate>
         <div class="field">
           <label for="wl-name">Your name</label>
           <input id="wl-name" name="name" type="text" autocomplete="name" aria-describedby="wl-name-err">
@@ -202,16 +224,23 @@
       </form>
       <div class="form-success" id="waitlist-success" role="status">
         <p class="big">You are on the list, <span id="success-name">friend</span>.</p>
-        <p>Queue position <span class="queue-no" id="success-queue">#1,000</span>. In the real product, an invite would go to <span id="success-email" class="mono">your email</span> when your batch opens. Here, nothing was sent.</p>
+        <p class="queue-line">Queue position <span class="queue-no" id="success-queue">#1,000</span></p>
+        <p>In the real product, an invite would go to <span id="success-email" class="mono">your email</span> when your batch opens. Here, nothing was sent.</p>
         <p><button class="btn" id="waitlist-again" type="button">Add another person</button></p>
+      </div>
+      </div>
+      <aside class="join-plate" aria-hidden="true">
+        <img src="assets/img/gate-still.webp" alt="" width="828" height="899" loading="lazy">
+        <p>Batch one starts at the gate: one workflow, supervised, until the pattern is boring.</p>
+      </aside>
       </div>
     </section>
   </div>
 </main>
 
 <footer>
+  <a class="beam beam-footer" href="index.html" aria-label="Ferro home"><span>F</span><span>E</span><span>R</span><span>R</span><span>O</span></a>
   <div class="footer-row">
-    <a class="wordmark" href="index.html">FERRO</a>
     <nav class="footer-links" aria-label="Footer">
       <a href="#demo">Run</a><a href="pricing.html">Pricing</a>
       <a href="security.html">Security</a><a href="waitlist.html">Waitlist</a>
@@ -223,5 +252,6 @@
 <script src="js/metal.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/stage.js"></script>
+<script src="js/chrome.js"></script>
 </body>
 </html>

@@ -1,34 +1,34 @@
-# Ferro: AI agent startup (design lab v2)
+# Ferro: AI agent startup (design lab v3)
 
 A fictional AI agent startup site. Ferro does operations work (invoice checks, inbox triage, ops reporting) and asks before it acts. The product, prices, companies, and demo data are invented. Nothing here connects to a real service.
 
-V2 commits to one style — **Cast Iron** — where v1 carried four switchable looks. The page is a single run of the agent, poured in metal: you push, heat and scroll a pool of liquid iron as it gathers into the shape of the job, stops dead at the approval gate, and cools into a stamped record. Then you operate the gate yourself in the demo ledger. "Approval before action" is the product, so the page enacts it instead of describing it.
+V3 evolves the one style — **Cast Iron** — where v1 carried four switchable looks. The page is a single run of the agent, poured in metal: you push, heat and scroll a pool of liquid iron as it gathers into the shape of the job, stops dead at the approval gate, and cools into a stamped record. Then you operate the gate yourself in the demo ledger. "Approval before action" is the product, so the page enacts it instead of describing it.
 
 ## Pages
 
-- `index.html`: the pour (pinned 320svh stage, four beats), the run ledger demo, and a spec sheet — approval boundary table, per-run pricing table, integrations in prose, waitlist form.
+- `index.html`: the pour (pinned 280svh stage, four beats with per-beat poster compositions under a justified FERRO cast beam), the run ledger demo with a cast side plate, and a spec sheet — approval boundary table, per-run pricing table, cast tool plates, waitlist form.
 - `pricing.html`: spec-sheet pricing with a monthly/annual toggle and plain terms.
 - `security.html`: the security model stated as a document, same ground, no WebGL.
 - `waitlist.html`: dedicated waitlist page with the same validated form.
 
-Subpages are documents from the same foundry: same header, square edges, sentence headings, a static ingot mark, no pinned act.
+Subpages are documents from the same foundry: same discreet chrome, square edges, poster sentence headings, a generated cast-bar cut-out, no pinned act.
 
 ## The one style: Cast Iron
 
 Warm near-black ground (`#100f0e`), bone ink (`#ece7df`), hairlines, square machined corners on every DOM element so the metal is the only soft thing on the page. No blur, no glass, no glow halos, no DOM gradients. Heat orange (`#ff5a1f`) is quarantined to four jobs: hot metal, the waiting gate, the focus ring, and the one primary action per view. Archivo variable (width axis for beat sentences and the wordmark) plus IBM Plex Mono only where it is earned — tool names, the typed command, the evidence line, tabular figures.
 
-There is no hero block. Viewport one is the pool, one sentence naming the job, and the interaction set as a sentence: "Hand it **the invoices**, **the tickets**, or **the Monday report**." Pick one and the iron runs the job in miniature — gathers into the sheet while a mono status line reports what it found, stops at the gate heat-rimmed, and waits; the evidence line shows what it is holding (`INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held`). Then it cools and melts back to the pool, still holding it. Nothing is sent; that is the point. Scrolling cancels the miniature and the pour takes over. A plain Waitlist link sits in the nav throughout.
+Viewport one is a foundry poster: FERRO justified gutter to gutter as a cast beam, the pool, one poster sentence naming the job, and the interaction set as a sentence: "Hand it **the invoices**, **the tickets**, or **the Monday report**." Pick one and the iron runs the job in miniature — gathers into the sheet while a mono status line reports what it found, stops at the gate heat-rimmed, and waits; the evidence line shows what it is holding (`INV-2291 · billed $1,140 · PO-881 covers $912 · gap $228 · held`). It stays held at the gate until you choose "send it" or "keep it held" in the evidence plate; only then does it squeeze through, flash the ingot, and melt back to the pool with the record kept. Scrolling cancels the miniature and the pour takes over. A plain Waitlist link sits in the nav throughout.
 
 ## Signature technique: raw WebGL liquid iron
 
 `js/metal.js` is one hand-written WebGL1 fragment shader, no Three.js, no libraries. Analytic SDFs morph with scroll progress through four beats that mean something:
 
 1. **Pool** — flattened puddle, waiting for work.
-2. **Sheet** — thin ledger sheet with grooves shaded in: the invoice it reads.
-3. **Gate** — ring with a gap; a satellite droplet is held in the centre, heat-rimmed, straining. It does not pass.
-4. **Ingot** — trapezoid bar cooling to dull iron, letter F debossed as a stamp.
+2. **Sheet** — cast ledger plate with debossed groove rows (per-job patterns): the work it reads.
+3. **Gate** — two cast jaws; the droplet flattens against the gap, heat concentrated at the contact ring. It does not pass.
+4. **Ingot** — cast bar with mould parting line, cooling gradient, letter F debossed as a stamp.
 
-Material rules are deliberate: dull, heavy, warm-grey cast iron with broad soft light and a pitted surface. No chrome environment stripes, no iridescence, no glow — liquid chrome is the category template this site exists to refuse. Heat orange appears only as an emissive rim when the metal is hot or held at the gate.
+Material rules are deliberate: liquid iron reflecting one procedural foundry studio (softbox, warm floor bounce, black flags) through Fresnel, on a real ground line with contact shadow. Heat is blackbody temperature, never a rim-light filter or glow halo.
 
 Interaction, all arriving a beat late like mass:
 
